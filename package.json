@@ -1,0 +1,85 @@
+{
+  "name": "fishdub-studio",
+  "productName": "FishDub Studio",
+  "version": "1.0.0",
+  "author": "xiu-cpu",
+  "homepage": "https://xiu-cpu.github.io/fish-dub-studio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiu-cpu/fish-dub-studio.git"
+  },
+  "description": "Zero-cost local & web video dubbing studio powered by Fish Audio s3-pro-free — built-in Roxy preset, waveform audition, emotion tags, SRT import, WAV merge & Jianying/PR ZIP export.",
+  "main": "desktop/main.cjs",
+  "license": "MIT",
+  "keywords": [
+    "fish-audio",
+    "tts",
+    "dubbing",
+    "video-voiceover",
+    "electron",
+    "srt",
+    "roxy",
+    "jianying",
+    "s3-pro-free"
+  ],
+  "scripts": {
+    "web": "node scripts/local-server.mjs",
+    "desktop": "electron .",
+    "gen:icon": "node scripts/gen-icon.mjs",
+    "build:win": "electron-builder --win portable --x64",
+    "build:win-all": "electron-builder --win portable nsis --x64",
+    "build:mac": "electron-builder --mac dmg",
+    "build:linux": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.fishdub.studio",
+    "productName": "FishDub Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "web/**/*",
+      "package.json",
+      "!web/assets/screenshots/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "FishDub-Studio-${version}-win-x64-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "FishDub-Studio-${version}-win-x64-setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  }
+}

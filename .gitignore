@@ -1,0 +1,15 @@
+# Local secrets & user data (NEVER commit)
+.env
+.env.*
+!.env.example
+data/
+outputs/
+*.local
+
+# Dependencies & build artifacts
+node_modules/
+release/
+dist/
+*.log
+.DS_Store
+Thumbs.db

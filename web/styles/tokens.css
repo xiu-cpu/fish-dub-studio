@@ -1,0 +1,101 @@
+/* FishDub Studio Design System Tokens — Obsidian Studio Dark & Daylight Editorial Light */
+
+:root {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Obsidian Pro Audio Dark (Default) */
+[data-theme="dark"] {
+  --bg-canvas: #080a0f;
+  --bg-elevated: #0f131c;
+  --bg-card: #141925;
+  --bg-card-hover: #181f2e;
+  --bg-input: #0b0e16;
+  --bg-glass: rgba(11, 14, 22, 0.78);
+  --bg-subtle: rgba(148, 163, 184, 0.08);
+  --bg-subtle-hover: rgba(148, 163, 184, 0.14);
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.42);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-solid: #0ea5e9;
+  --accent-solid-hover: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-text: #7dd3fc;
+
+  --ok: #34d399;
+  --ok-soft: rgba(16, 185, 129, 0.13);
+  --ok-border: rgba(52, 211, 153, 0.32);
+
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.13);
+  --warn-border: rgba(251, 191, 36, 0.32);
+
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 28px rgba(0, 0, 0, 0.34);
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 12px 40px rgba(14, 165, 233, 0.16);
+  --hero-glow-1: rgba(56, 189, 248, 0.12);
+  --hero-glow-2: rgba(99, 102, 241, 0.11);
+}
+
+/* Crisp Daylight Editorial Light */
+[data-theme="light"] {
+  --bg-canvas: #f6f8fc;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fbfdff;
+  --bg-input: #f8fafc;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-subtle: rgba(15, 23, 42, 0.045);
+  --bg-subtle-hover: rgba(15, 23, 42, 0.085);
+
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(37, 99, 235, 0.38);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-2: #4f46e5;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.085);
+  --accent-text: #1d4ed8;
+
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --ok-border: #a7f3d0;
+
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-glow: 0 0 0 1px rgba(37, 99, 235, 0.22), 0 12px 32px rgba(37, 99, 235, 0.12);
+  --hero-glow-1: rgba(37, 99, 235, 0.09);
+  --hero-glow-2: rgba(99, 102, 241, 0.08);
+}
