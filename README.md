@@ -10,9 +10,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](LICENSE)
 [![Engine: Fish Audio s3-pro-free](https://img.shields.io/badge/Engine-s3--pro--free%20(%C2%A50)-10b981.svg)](https://fish.audio)
-[![Live Official Site](https://img.shields.io/badge/Official%20Site-GitHub%20Pages-6366f1.svg)](https://xiu-cpu.github.io/fish-dub-studio/)
+[![Official Site](https://img.shields.io/badge/Official%20Site-dubx.xioui.icu-6366f1.svg)](https://dubx.xioui.icu)
 
-**在线官网 & 网页工作台：[https://xiu-cpu.github.io/fish-dub-studio/](https://xiu-cpu.github.io/fish-dub-studio/)**
+**在线官网 & 网页工作台：[https://dubx.xioui.icu](https://dubx.xioui.icu)**
 
 </div>
 
@@ -45,7 +45,9 @@
 
 ## 快速开始
 
-### 1. 网页端（本地运行或 GitHub Pages 静态托管）
+### 1. 网页端（官网在线直用 / 自托管 / GitHub Pages）
+
+直接访问官网 **[https://dubx.xioui.icu](https://dubx.xioui.icu)** 即可零部署使用，也可自行本地运行或部署 `web/` 到任意静态服务器（Nginx / Caddy / GitHub Pages）：
 
 ```bash
 git clone https://github.com/xiu-cpu/fish-dub-studio.git
