@@ -26,10 +26,10 @@
     "web": "node scripts/local-server.mjs",
     "desktop": "electron .",
     "gen:icon": "node scripts/gen-icon.mjs",
-    "build:win": "electron-builder --win portable --x64",
-    "build:win-all": "electron-builder --win portable nsis --x64",
-    "build:mac": "electron-builder --mac dmg",
-    "build:linux": "electron-builder --linux AppImage"
+    "build:win": "electron-builder --win portable --x64 --publish never",
+    "build:win-all": "electron-builder --win portable nsis --x64 --publish never",
+    "build:mac": "electron-builder --mac dmg --publish never",
+    "build:linux": "electron-builder --linux AppImage --publish never"
   },
   "build": {
     "appId": "com.fishdub.studio",
@@ -67,6 +67,7 @@
       "category": "public.app-category.music",
       "icon": "build/icon.png",
       "identity": null,
+      "artifactName": "FishDub-Studio-${version}-mac-${arch}.${ext}",
       "target": [
         "dmg"
       ]
@@ -74,10 +75,12 @@
     "linux": {
       "category": "AudioVideo",
       "icon": "build/icon.png",
+      "artifactName": "FishDub-Studio-${version}-linux-${arch}.${ext}",
       "target": [
         "AppImage"
       ]
-    }
+    },
+    "publish": null
   },
   "devDependencies": {
     "electron": "^35.1.5",
