@@ -1,6 +1,6 @@
 // Unified Storage Layer: Desktop IPC (Electron) / Local Node Bridge / Pure Static Browser (localStorage + IndexedDB)
 
-const LS_STATE_KEY = 'fishdub_studio_state_v2';
+const LS_STATE_KEY = 'fishdub_studio_state_v3';
 const LS_API_KEY = 'fishdub_studio_apikey_v2';
 const LS_THEME_KEY = 'fishdub_studio_theme_v3';
 const IDB_NAME = 'fishdub_audio_db_v2';
@@ -18,47 +18,47 @@ export const DEFAULT_VOICES = [
 
 export const DEFAULT_DEMO_SEGMENTS = [
   {
-    id: 'demo_roxy_1',
-    text: '你好呀，我是洛琪希。[laughing] 以后做视频配音，直接把文案贴到这里就行，不需要再去网页里消耗那八千积分啦。',
+    id: 'demo_roxy_ja_1',
+    text: '私たちはみんな小さな怪獣で、いつか正義のウルトラマンに倒されてしまうんです。[laughing] それでも、今だけはあなたの隣で笑っていたいな。',
     timecode: '',
     voiceId: '',
-    demoUrl: './assets/demo/roxy_01.mp3',
+    demoUrl: './assets/demo/roxy_01.mp3?v=dragonraja',
     audioMeta: {
       isDemo: true,
       format: 'mp3',
       mp3Bitrate: 192,
-      bytes: 221309,
-      elapsedMs: 990,
+      bytes: 262687,
+      elapsedMs: 635,
       voiceId: 'd77479e7dd6443a18b9bfdc160735850',
     },
   },
   {
-    id: 'demo_roxy_2',
-    text: '长文案可以一键按八十到一百五十字自动切段，既能稳住后半段的语调，[soft tone] 拖进剪映对轨也特别省事。',
+    id: 'demo_roxy_ja_2',
+    text: 'もし世界が本当にあなたのことを好きじゃないなら、[soft tone] そのときは、この世界が私の敵になります。どこにいても、私が味方ですよ。',
     timecode: '',
     voiceId: '',
-    demoUrl: './assets/demo/roxy_02.mp3',
+    demoUrl: './assets/demo/roxy_02.mp3?v=dragonraja',
     audioMeta: {
       isDemo: true,
       format: 'mp3',
       mp3Bitrate: 192,
-      bytes: 198112,
-      elapsedMs: 940,
+      bytes: 252656,
+      elapsedMs: 480,
       voiceId: 'd77479e7dd6443a18b9bfdc160735850',
     },
   },
   {
-    id: 'demo_roxy_3',
-    text: '[whispering] 如果哪一句咬字有点怪，或者想换一种语气，点一下旁边的重抽就能单独重新生成，[laughing] 随时试听到满意为止哦。',
+    id: 'demo_roxy_ja_3',
+    text: '[whispering] 本当に怖いのは、死ぬことじゃなくて、誰にも忘れられてしまうことなんです。[soft tone] だから……私のこと、ずっと覚えていてくださいね。',
     timecode: '',
     voiceId: '',
-    demoUrl: './assets/demo/roxy_03.mp3',
+    demoUrl: './assets/demo/roxy_03.mp3?v=dragonraja',
     audioMeta: {
       isDemo: true,
       format: 'mp3',
       mp3Bitrate: 192,
-      bytes: 249521,
-      elapsedMs: 1020,
+      bytes: 268329,
+      elapsedMs: 387,
       voiceId: 'd77479e7dd6443a18b9bfdc160735850',
     },
   },
@@ -68,7 +68,7 @@ export function createDefaultState() {
   return {
     voices: structuredClone(DEFAULT_VOICES),
     project: {
-      name: '洛琪希试听演示',
+      name: '龙族日语台词 · 洛琪希',
       voiceId: DEFAULT_VOICES[0].id,
       format: 'mp3',
       mp3Bitrate: 192,
