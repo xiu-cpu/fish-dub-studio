@@ -20,10 +20,10 @@
 
 ## 界面预览
 
-### 官网首页（内置无需 Key 即可试听的实时洛琪希波形演示）
+### 官网首页（液态冰晶风格 · 内置无需 Key 即可试听的实时洛琪希波形演示）
 ![FishDub Studio Official Website](docs/preview-home.png)
 
-### 配音工作台（Obsidian 深色 / 明亮浅色双主题）
+### 配音工作台（零 `backdrop-filter` 全拟物液态玻璃 · 浅色/深色冰晶双主题）
 ![FishDub Studio Workspace](docs/preview-studio.png)
 
 ---
