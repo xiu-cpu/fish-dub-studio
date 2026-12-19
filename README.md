@@ -20,10 +20,10 @@
 
 ## 界面预览
 
-### 官网首页（液态冰晶风格 · 内置无需 Key 即可试听的实时洛琪希波形演示）
+### 官网概览（黑曜石声学控制台 · 硬件级 OLED 实时洛琪希示波器试听）
 ![FishDub Studio Official Website](docs/preview-home.png)
 
-### 配音工作台（零 `backdrop-filter` 全拟物液态玻璃 · 浅色/深色冰晶双主题）
+### 配音工作台（双栏 DAW 精密布局 · 零 `backdrop-filter` · 深色/浅色实验室双主题）
 ![FishDub Studio Workspace](docs/preview-studio.png)
 
 ---

@@ -54,7 +54,7 @@ export async function analyzeAudio(arrayBuffer, bars = 68) {
 }
 
 /**
- * Draws crisp HiDPI rounded acoustic bars on a Canvas element.
+ * Draws crisp HiDPI acoustic oscilloscope bars on a Canvas element.
  */
 export function drawWaveform(canvas, peaks, progress = 0, theme = 'dark') {
   if (!canvas || !peaks || !peaks.length) return;
@@ -79,13 +79,19 @@ export function drawWaveform(canvas, peaks, progress = 0, theme = 'dark') {
   const midY = h / 2;
   const maxBarH = h - 6;
 
-  const activeColor = theme === 'light' ? '#2563eb' : '#38bdf8';
-  const activeColorEnd = theme === 'light' ? '#4f46e5' : '#818cf8';
-  const idleColor = theme === 'light' ? 'rgba(100, 116, 139, 0.28)' : 'rgba(148, 163, 184, 0.26)';
+  // Center acoustic zero-axis hairline
+  ctx.fillStyle = theme === 'light' ? 'rgba(15, 23, 42, 0.10)' : 'rgba(56, 189, 248, 0.16)';
+  ctx.fillRect(0, Math.round(midY) - 0.5, w, 1);
+
+  const activeStart = theme === 'light' ? '#0284c7' : '#22d3ee';
+  const activeMid = theme === 'light' ? '#2563eb' : '#38bdf8';
+  const activeEnd = theme === 'light' ? '#4f46e5' : '#818cf8';
+  const idleColor = theme === 'light' ? 'rgba(100, 116, 139, 0.28)' : 'rgba(56, 189, 248, 0.34)';
 
   const grad = ctx.createLinearGradient(0, 0, w, 0);
-  grad.addColorStop(0, activeColor);
-  grad.addColorStop(1, activeColorEnd);
+  grad.addColorStop(0, activeStart);
+  grad.addColorStop(0.55, activeMid);
+  grad.addColorStop(1, activeEnd);
 
   for (let i = 0; i < count; i++) {
     const x = i * (barW + gap);
@@ -94,10 +100,17 @@ export function drawWaveform(canvas, peaks, progress = 0, theme = 'dark') {
     const ratio = (i + 0.5) / count;
     ctx.fillStyle = ratio <= progress ? grad : idleColor;
 
-    const r = Math.min(barW / 2, barH / 2, 2);
+    const r = Math.min(barW / 2, barH / 2, 1.8);
     ctx.beginPath();
     ctx.roundRect(x, y, barW, barH, r);
     ctx.fill();
+  }
+
+  // Crisp vertical playhead cursor when actively playing or scrubbed
+  if (progress > 0 && progress < 1) {
+    const px = Math.max(1, Math.min(w - 1, progress * w));
+    ctx.fillStyle = theme === 'light' ? '#0284c7' : '#67e8f9';
+    ctx.fillRect(px - 0.75, 2, 1.5, h - 4);
   }
 
   ctx.restore();

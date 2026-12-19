@@ -1,524 +1,542 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FishDub Studio — 免费开源的视频配音工作台（网页端 · 桌面端）</title>
-  <meta name="description" content="FishDub Studio (dubx.xioui.icu) — 基于 Fish Audio s3-pro-free 免费通道的开源本地与网页视频配音工作台，默认内置洛琪希音色，支持智能分段、SRT 导入、波形试听重抽、一键合并 WAV 与剪映/PR ZIP 打包。" />
+  <title>FishDub Studio — AI 视频配音声学工作台（网页端 · 桌面端）</title>
+  <meta name="description" content="FishDub Studio (dubx.xioui.icu) — 基于 Fish Audio s3-pro-free 免费通道的开源 AI 视频配音工作台，默认内置洛琪希音色，支持智能切段、SRT 时间轴导入、高分屏波形重抽、纯前端无损 WAV 合并与剪映 ZIP 打包。" />
   <link rel="canonical" href="https://dubx.xioui.icu/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='26' width='5' height='12' rx='2.5' fill='%23fff'/%3E%3Crect x='23' y='18' width='5' height='28' rx='2.5' fill='%23fff'/%3E%3Crect x='32' y='13' width='5' height='38' rx='2.5' fill='%23fff'/%3E%3Crect x='41' y='21' width='5' height='22' rx='2.5' fill='%23fff'/%3E%3Crect x='50' y='27' width='4' height='10' rx='2' fill='%23fff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/app.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='26' width='5' height='12' rx='2.5' fill='%23fff'/%3E%3Crect x='23' y='18' width='5' height='28' rx='2.5' fill='%23fff'/%3E%3Crect x='32' y='13' width='5' height='38' rx='2.5' fill='%23fff'/%3E%3Crect x='41' y='21' width='5' height='22' rx='2.5' fill='%23fff'/%3E%3Crect x='50' y='27' width='4' height='10' rx='2' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=2.0.0" />
+  <link rel="stylesheet" href="./styles/app.css?v=2.0.0" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== LEFT PERSISTENT LIQUID GLASS SIDEBAR ==================== -->
-    <aside class="app-sidebar">
-      <div class="sb-brand-card" id="sbBrandCard" title="返回首页概览">
-        <div class="sb-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="9" width="2.6" height="6" rx="1.3" fill="#fff"/>
-            <rect x="6.5" y="5" width="2.6" height="14" rx="1.3" fill="#fff"/>
-            <rect x="11" y="2.5" width="2.6" height="19" rx="1.3" fill="#fff"/>
-            <rect x="15.5" y="6.5" width="2.6" height="11" rx="1.3" fill="#fff"/>
-            <rect x="20" y="9.5" width="2.4" height="5" rx="1.2" fill="#fff"/>
-          </svg>
-        </div>
-        <div class="sb-brand-meta">
-          <div class="sb-brand-row">
-            <span class="sb-brand-title">FishDub Studio</span>
-            <span class="sb-ver-chip" id="runtimeBadge">Web 官网</span>
-          </div>
-          <div class="sb-brand-sub">开源视频配音工作台 · dubx.xioui.icu</div>
-        </div>
-      </div>
-
-      <div class="sb-group-label">通道模式 · ENGINE</div>
-      <div class="sb-segment-shell">
-        <button class="sb-segment-btn active" id="segFreeBtn" type="button" title="锁死 s3-pro-free 免费层，不消耗网页 8,000 积分">
-          <span class="seg-mini-tag">¥0</span>
-          <span>免费层</span>
-        </button>
-        <button class="sb-segment-btn" id="segKeyBtn" type="button" title="配置 Fish Audio API Key">
-          <span class="status-dot" id="sbKeyDot" style="color:var(--warn)"></span>
-          <span id="sbKeyLabel">配置 Key</span>
-        </button>
-      </div>
-
-      <div class="sb-group-label">工作台导览</div>
-      <nav class="lg-nav-list" aria-label="主导航">
-        <button class="lg-sidebar-row selected" data-view="home" id="navHomeBtn">
-          <span class="lg-sidebar-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-          </span>
-          <span class="lg-sidebar-title">官网与快速试听</span>
-          <span class="lg-sidebar-badge">实时</span>
-        </button>
-
-        <button class="lg-sidebar-row" data-view="studio" id="navStudioBtn">
-          <span class="lg-sidebar-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
-          </span>
-          <span class="lg-sidebar-title">配音工作台</span>
-          <span class="lg-sidebar-badge" id="sbSegBadge">3 段</span>
-          <span class="lg-spinner-ring" id="sbStudioSpinner" style="display:none"><span class="lg-spinner-dot"></span></span>
-        </button>
-
-        <button class="lg-sidebar-row" data-view="voices" id="navVoicesBtn">
-          <span class="lg-sidebar-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-          </span>
-          <span class="lg-sidebar-title">音色角色库</span>
-          <span class="lg-sidebar-badge" id="sbVoiceBadge">1</span>
-        </button>
-      </nav>
-
-      <div class="sb-group-label">交付与生态</div>
-      <div class="lg-nav-list">
-        <button class="lg-sidebar-row" data-view="downloads" id="navDownloadsBtn">
-          <span class="lg-sidebar-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </span>
-          <span class="lg-sidebar-title">客户端下载</span>
-          <span class="lg-sidebar-badge">v1.1</span>
-        </button>
-
-        <a class="lg-sidebar-row" href="https://github.com/xiu-cpu/fish-dub-studio" target="_blank" rel="noopener">
-          <span class="lg-sidebar-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          </span>
-          <span class="lg-sidebar-title">GitHub 开源仓库</span>
-          <span class="lg-sidebar-badge">MIT</span>
-        </a>
-      </div>
-
-      <div class="sb-footer">
-        <div class="sb-meta-line">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>引擎基线 · s3-pro-free · ¥0</span>
-        </div>
-        <button class="lg-sidebar-row" id="themeToggleBtn" type="button">
-          <span class="lg-sidebar-icon" id="themeIconWrap">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </span>
-          <span class="lg-sidebar-title" id="themeToggleText">切换深色冰晶主题</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- ==================== RIGHT MAIN WORKSPACE COLUMN ==================== -->
-    <div class="app-main">
-      <header class="app-topbar">
-        <div class="breadcrumb no-drag">
-          <span class="breadcrumb-dot" aria-hidden="true">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="8" width="3" height="8" rx="1.5" fill="#fff"/>
-              <rect x="10.5" y="3" width="3" height="18" rx="1.5" fill="#fff"/>
-              <rect x="18" y="7" width="3" height="10" rx="1.5" fill="#fff"/>
+    <!-- ==================== UNIFIED TOP COMMAND BAR ==================== -->
+    <header class="app-topbar">
+      <div class="topbar-inner">
+        <!-- Brand Identity -->
+        <button class="brand-block no-drag" id="brandHomeBtn" type="button" title="返回概览首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="9" width="2.6" height="6" rx="1.3" fill="#fff"/>
+              <rect x="6.5" y="5" width="2.6" height="14" rx="1.3" fill="#fff"/>
+              <rect x="11" y="2.5" width="2.6" height="19" rx="1.3" fill="#fff"/>
+              <rect x="15.5" y="6.5" width="2.6" height="11" rx="1.3" fill="#fff"/>
+              <rect x="20" y="9.5" width="2.4" height="5" rx="1.2" fill="#fff"/>
             </svg>
           </span>
-          <span>FishDub Studio</span>
-          <span>/</span>
-          <span class="breadcrumb-current" id="breadcrumbTitle">官网与快速试听</span>
-        </div>
+          <span class="brand-text-wrap">
+            <span class="brand-name">FishDub Studio</span>
+            <span class="brand-tag" id="runtimeBadge">v1.2 WEB</span>
+          </span>
+        </button>
 
-        <div class="topbar-actions no-drag">
-          <button class="btn btn-sm" id="topVoiceBtn" title="切换默认配音角色">
-            <span id="topVoiceLabel">洛琪希 · Roxy</span>
-            <span style="opacity:.55">⇄</span>
+        <!-- Center Precision Segmented Navigation -->
+        <nav class="cmd-nav no-drag" aria-label="主导航">
+          <button class="cmd-nav-item active" data-view="home" id="navHomeBtn" type="button">
+            <span>概览</span>
           </button>
-          <button class="btn btn-sm" id="apiStatusBtn" title="配置 Fish Audio API Key">
-            <span class="status-dot" id="apiDot" style="color:var(--warn)"></span>
+          <button class="cmd-nav-item" data-view="studio" id="navStudioBtn" type="button">
+            <span>配音工作台</span>
+            <span class="cmd-nav-badge" id="sbSegBadge">3</span>
+            <span class="lg-spinner-ring" id="sbStudioSpinner" style="display:none"><span class="lg-spinner-dot"></span></span>
+          </button>
+          <button class="cmd-nav-item" data-view="voices" id="navVoicesBtn" type="button">
+            <span>音色角色库</span>
+            <span class="cmd-nav-badge" id="sbVoiceBadge">1</span>
+          </button>
+          <button class="cmd-nav-item" data-view="downloads" id="navDownloadsBtn" type="button">
+            <span>桌面客户端</span>
+            <span class="cmd-nav-badge">v1.2</span>
+          </button>
+        </nav>
+
+        <!-- Right Utility Cluster -->
+        <div class="topbar-right no-drag">
+          <button class="btn btn-sm" id="topVoiceBtn" type="button" title="当前全局配音角色">
+            <span class="status-led" style="color:var(--accent-cyan)"></span>
+            <span id="topVoiceLabel">洛琪希 · Roxy</span>
+          </button>
+          <button class="btn btn-sm" id="apiStatusBtn" type="button" title="配置 Fish Audio API Key（s3-pro-free 免费层）">
+            <span class="status-led" id="apiDot" style="color:var(--warn)"></span>
             <span id="apiBtnText">配置 Key</span>
           </button>
-          <button class="btn btn-sm btn-ink" id="topPrimaryBtn">进入工作台 →</button>
+          <button class="btn btn-icon" id="themeToggleBtn" type="button" title="切换深色科技 / 浅色实验室主题" aria-label="切换主题">
+            <span id="themeIconWrap"></span>
+          </button>
+          <button class="btn btn-sm btn-primary" id="topPrimaryBtn" type="button">进入工作台 →</button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <div class="page-body">
-        <!-- ==================== VIEW 1: HOME & LIVE OVERVIEW ==================== -->
-        <section class="view-pane active" id="view-home">
-          <div class="editorial-banner">
-            <svg class="banner-bg-art" viewBox="0 0 1100 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-                  <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.55"/>
-                  <stop offset="82%" stop-color="#818CF8" stop-opacity="0.45"/>
-                  <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <g stroke="url(#waveGrad)" fill="none" stroke-width="1.5">
-                <path d="M0,250 Q180,170 360,230 T720,185 T1100,220"/>
-                <path d="M0,285 Q210,205 410,260 T790,150 T1100,250" opacity="0.65"/>
-                <path d="M0,210 Q160,265 380,190 T760,245 T1100,175" opacity="0.4"/>
-              </g>
-              <g fill="#7DD3FC" opacity="0.16">
-                <rect x="820" y="96" width="8" height="44" rx="4"/>
-                <rect x="838" y="64" width="8" height="108" rx="4"/>
-                <rect x="856" y="42" width="8" height="152" rx="4"/>
-                <rect x="874" y="76" width="8" height="84" rx="4"/>
-                <rect x="892" y="54" width="8" height="128" rx="4"/>
-                <rect x="910" y="90" width="8" height="56" rx="4"/>
-                <rect x="928" y="68" width="8" height="100" rx="4"/>
-                <rect x="946" y="102" width="8" height="32" rx="4"/>
-              </g>
-            </svg>
+    <!-- ==================== MAIN STAGE ==================== -->
+    <main class="page-main">
+      <!-- ==================== VIEW 1: OVERVIEW & LIVE ACOUSTIC DECK ==================== -->
+      <section class="view-pane active" id="view-home">
+        <div class="hero-grid">
+          <!-- Left: Identity, Actions & Telemetry Bar -->
+          <div class="console-panel hero-left">
+            <div>
+              <div class="hero-badges">
+                <span class="chip cyan"><span class="status-led" style="color:var(--accent-cyan)"></span>S3-PRO-FREE · ¥0</span>
+                <span class="chip">ZERO PROXY</span>
+                <span class="chip">MIT OPEN SOURCE</span>
+              </div>
 
-            <div class="banner-inner">
-              <div class="banner-kicker">FISHDUB STUDIO · S3-PRO-FREE ¥0 · 网页端即官网 · 三端桌面同步开源</div>
-              <h1 class="banner-title">Voice craft. <em>Effortlessly yours.</em></h1>
-              <p class="banner-desc">
-                从真实剪辑流程出发，把长文案智能断句、SRT 字幕对轨、洛琪希等多语种音色试听重抽、纯前端无损 WAV 合并与编号 ZIP 导出整合进同一套液态冰晶工作台。
+              <h1 class="hero-headline">
+                零成本 AI 视频配音
+                <span class="accent-line">声学级本地与网页工作台</span>
+              </h1>
+
+              <p class="hero-desc">
+                基于 Fish Audio <code>s3-pro-free</code> 独立免费通道，不扣网页月度积分。集成智能断句、SRT 时间轴解析、洛琪希等多语种角色直读、示波器单句重抽，以及零 FFmpeg 无损 WAV 拼接与剪映 ZIP 打包。
               </p>
 
-              <!-- Floating White Tactile Live Audition Bar -->
-              <div class="banner-audition-bar">
-                <button class="banner-play-btn" id="heroPlayBtn" aria-label="立即试听洛琪希实录示例">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <div class="hero-cta-row">
+                <button class="btn btn-lg btn-primary" id="heroLaunchStudioBtn" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>打开配音工作台</span>
                 </button>
-                <div class="banner-wave-zone" id="heroWaveWrap" title="点击波形任意位置定位播放">
-                  <canvas class="banner-wave-canvas" id="heroWaveCanvas"></canvas>
+                <button class="btn btn-lg" id="heroDownloadsBtn" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>下载桌面客户端</span>
+                </button>
+                <a class="btn btn-lg btn-ghost" href="https://github.com/xiu-cpu/fish-dub-studio" target="_blank" rel="noopener">GitHub 开源 ↗</a>
+              </div>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="tele-cell">
+                <div class="tele-val">¥0</div>
+                <div class="tele-key">独立免费层通道</div>
+              </div>
+              <div class="tele-cell">
+                <div class="tele-val">80–150</div>
+                <div class="tele-key">智能断句黄金字数</div>
+              </div>
+              <div class="tele-cell">
+                <div class="tele-val">192k</div>
+                <div class="tele-key">MP3 / 无损 WAV</div>
+              </div>
+              <div class="tele-cell">
+                <div class="tele-val">3× 并发</div>
+                <div class="tele-key">稳态批量合成队列</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Hardware-Style Live Acoustic Deck -->
+          <aside class="console-panel live-deck">
+            <div class="deck-header">
+              <div class="deck-status">
+                <span class="status-led" style="color:var(--ok)"></span>
+                <span>LIVE SYNTH DECK · 洛琪希 ROXY</span>
+              </div>
+              <span class="chip">JA · 192K MP3</span>
+            </div>
+
+            <div class="deck-body">
+              <!-- OLED Oscilloscope Screen -->
+              <div class="oled-scope">
+                <div class="oled-top-meta">
+                  <span>OSC-01 // REF d77479…5850</span>
+                  <span class="deck-time" id="heroWaveTime">00:00 / 00:11</span>
                 </div>
-                <span class="banner-time" id="heroWaveTime">00:00 / 00:11</span>
-                <button class="banner-go-btn" id="heroLaunchStudioBtn" title="进入配音工作台开始创作">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <div class="oled-wave-row">
+                  <button class="deck-play-btn" id="heroPlayBtn" type="button" aria-label="播放洛琪希实录演示">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                  </button>
+                  <div class="deck-wave-zone" id="heroWaveWrap" title="点击波形任意位置跳转播放">
+                    <canvas class="deck-wave-canvas" id="heroWaveCanvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Script Monitor -->
+              <div class="script-monitor" id="heroDemoScript"></div>
+
+              <!-- 3-Row Track Selector Matrix -->
+              <div class="deck-track-list" id="heroDemoTabs">
+                <button class="deck-track-btn active" data-demo-idx="0" type="button">
+                  <span class="track-idx">01</span>
+                  <span class="track-name">龙族 · 小怪兽 (日语实录)</span>
+                  <span class="track-mood">[laughing]</span>
+                </button>
+                <button class="deck-track-btn" data-demo-idx="1" type="button">
+                  <span class="track-idx">02</span>
+                  <span class="track-name">龙族 · 与世界为敌 (日语实录)</span>
+                  <span class="track-mood">[soft tone]</span>
+                </button>
+                <button class="deck-track-btn" data-demo-idx="2" type="button">
+                  <span class="track-idx">03</span>
+                  <span class="track-name">龙族 · 别忘记我 (日语实录)</span>
+                  <span class="track-mood">[whispering]</span>
                 </button>
               </div>
-
-              <div class="banner-script-caption" id="heroDemoScript"></div>
-
-              <div class="banner-chips" id="heroDemoTabs">
-                <button class="banner-chip active" data-demo-idx="0">01 龙族 · 小怪兽 (轻笑)</button>
-                <button class="banner-chip" data-demo-idx="1">02 龙族 · 与世界为敌 (温柔)</button>
-                <button class="banner-chip" data-demo-idx="2">03 龙族 · 别忘记我 (轻声)</button>
-                <button class="banner-chip" id="heroJumpVoicesChip" type="button">切换 / 添加任意音色 →</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 Porcelain KPI Stat Cards -->
-          <div class="kpi-grid">
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span>免费通道计费</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              </div>
-              <div class="kpi-num">¥0</div>
-              <div class="kpi-sub">锁死 <code>s3-pro-free</code>，独立于网页 8,000 积分与 3 并发稳态队列</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span>黄金断句区间</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-              </div>
-              <div class="kpi-num">80~150</div>
-              <div class="kpi-sub">按标点智能切段防语调飘移，同时支持拖拽导入 <code>.srt</code> 时间轴</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span>音质与整轨拼接</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
-              </div>
-              <div class="kpi-num">192k</div>
-              <div class="kpi-sub">支持 MP3 192k / 无损 WAV、纯前端整轨拼接与剪映编号 ZIP 打包</div>
-            </article>
-
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span>全端同步开源</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <div class="kpi-num">4 端</div>
-              <div class="kpi-sub">网页端直连官方零中转 + Windows / macOS / Linux 原生安装包</div>
-            </article>
-          </div>
-
-          <!-- 2-Column Editorial Highlights -->
-          <div class="editorial-row">
-            <div class="porcelain-card">
-              <div class="card-head-row">
-                <div>
-                  <h3 class="card-title">高频实操能力与剪辑对轨</h3>
-                  <p class="card-sub">围绕真实出片动作打磨，去掉多余开关，保持 0ms 流畅交互</p>
-                </div>
-                <span class="pill brand">核心工艺</span>
-              </div>
-              <div class="feature-list">
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">中 / 日 / 英多语种直读 · 写什么念什么</div>
-                    <div class="feature-item-desc">内置洛琪希音色支持原生中文、日语及英语合成，配合情绪标签控制表演细节</div>
-                  </div>
-                  <span class="pill ok">多语种</span>
-                </div>
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">高分屏波形定位 + Ctrl+Enter 秒级重抽</div>
-                    <div class="feature-item-desc">任意生僻字或语气不满意，原地改词或加逗号断句即可单句重抽，不重跑全篇</div>
-                  </div>
-                  <span class="pill">单句精修</span>
-                </div>
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">零 FFmpeg 纯本地 WAV 整轨拼接 &amp; ZIP 打包</div>
-                    <div class="feature-item-desc">既可导出 <code>001_台词.mp3</code> 分轨包进剪映/PR，也能一键合并成单条无损音轨</div>
-                  </div>
-                  <span class="pill brand">剪映直拖</span>
-                </div>
-              </div>
             </div>
 
-            <div class="porcelain-card">
-              <div class="card-head-row">
-                <div>
-                  <h3 class="card-title">网页端与桌面端同源交付</h3>
-                  <p class="card-sub">Key 仅存本机直连 Fish Audio 官方接口，绝不经过第三方服务器</p>
-                </div>
-                <span class="pill ok">零隐私中转</span>
-              </div>
-              <div class="feature-list">
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">网页端（https://dubx.xioui.icu）</div>
-                    <div class="feature-item-desc">打开即用，Key 存本地 localStorage，生成切片缓存于浏览器 IndexedDB</div>
-                  </div>
-                  <button class="btn btn-xs btn-soft" id="homeCardWebBtn">进入工作台</button>
-                </div>
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">Electron 原生桌面端（v1.1.0 正式版）</div>
-                    <div class="feature-item-desc">自定义本地输出目录，生成即自动落盘并一键定位资源管理器，断网亦保留资产</div>
-                  </div>
-                  <button class="btn btn-xs" id="homeCardDlBtn">下载客户端</button>
-                </div>
-                <div class="feature-item">
-                  <div>
-                    <div class="feature-item-title">MIT 开源 · 支持任意 Fish Audio /m/ 音色</div>
-                    <div class="feature-item-desc">粘贴官网音色网址自动提取 ID 入库，支持单条卡片独立覆盖实现多角色对话</div>
-                  </div>
-                  <a class="btn btn-xs" href="https://github.com/xiu-cpu/fish-dub-studio" target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-              </div>
+            <div class="deck-footer">
+              <button class="btn btn-xs btn-ghost" id="heroJumpVoicesChip" type="button">切换 / 导入任意音色 →</button>
+              <button class="btn btn-xs btn-soft" id="heroEditInStudioBtn" type="button">在工作台微调 ↗</button>
             </div>
-          </div>
+          </aside>
+        </div>
 
-          <!-- 4-Step Workflow Strip -->
-          <div class="workflow-strip">
-            <div class="card-head-row" style="margin-bottom:0">
-              <div>
-                <h3 class="card-title">30 秒上手配音流程</h3>
-                <p class="card-sub">从粘贴文案到拖入剪映只需四步，不消耗网页月度积分</p>
-              </div>
-              <a class="btn btn-xs btn-ghost" href="https://fish.audio/app/api-keys/" target="_blank" rel="noopener" style="color:var(--brand-primary)">免费获取 API Key →</a>
-            </div>
-            <div class="step-grid">
-              <div class="step-tile">
-                <div class="step-kicker">STEP 01</div>
-                <h4>填入免费 API Key</h4>
-                <p>在 Fish Audio 后台创建 Key，点击右上角「配置 Key」保存于本地，即刻解锁 <code>s3-pro-free</code>。</p>
-              </div>
-              <div class="step-tile">
-                <div class="step-kicker">STEP 02</div>
-                <h4>粘贴文案或拖入 SRT</h4>
-                <p>在工作台粘贴整篇稿件点「智能分段」，或直接拖入 <code>.srt</code> 字幕保留原始时间码。</p>
-              </div>
-              <div class="step-tile">
-                <div class="step-kicker">STEP 03</div>
-                <h4>情绪微调与波形重抽</h4>
-                <p>点击顶部标签插入 <code>[laughing]</code> / <code>[whispering]</code>，单句不满意按 <code>Ctrl+Enter</code> 即刻重抽。</p>
-              </div>
-              <div class="step-tile">
-                <div class="step-kicker">STEP 04</div>
-                <h4>打包 ZIP 或合并 WAV</h4>
-                <p>一键导出编号分轨包（含对照文案）或无缝拼接整条 WAV，直接拖进剪映 / Premiere Pro。</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== VIEW 2: PRO STUDIO WORKSPACE ==================== -->
-        <section class="view-pane" id="view-studio">
-          <!-- Studio Transport & Parameters Card -->
-          <div class="studio-control-card">
-            <div class="studio-toolbar-top">
-              <div class="toolbar-cluster">
-                <button class="btn btn-ink" id="genMissingBtn">⚡ 批量生成</button>
-                <button class="btn btn-soft" id="regenAllBtn">↻ 全部重抽</button>
-                <button class="btn" id="playAllBtn">▶ 顺序连播</button>
-                <button class="btn" id="addSegBtn">+ 新增一句</button>
-              </div>
-              <div class="toolbar-cluster">
-                <span class="pill" id="statsPill">0 / 0 就绪</span>
-                <button class="btn btn-sm" id="mergeWavBtn" title="拼接全部已生成片段为单条无损 WAV">🎵 合并 WAV</button>
-                <button class="btn btn-sm btn-ok" id="exportZipBtn" title="打包编号分轨 + 文案/SRT 对照表">📦 打包 ZIP</button>
-                <button class="btn btn-sm" id="openDirBtn" style="display:none" title="在系统文件管理器中打开输出目录">📂 打开目录</button>
-              </div>
-            </div>
-
-            <!-- Clean Single-Row Studio Parameters -->
-            <div class="studio-params-bar">
-              <div>
-                <div class="mini-field-label"><span>项目名称</span></div>
-                <input class="input" id="projectNameInput" type="text" placeholder="例：洛琪希试听演示" />
-              </div>
-              <div>
-                <div class="mini-field-label"><span>音频格式</span></div>
-                <select class="select" id="formatSelect">
-                  <option value="mp3_192">MP3 192k</option>
-                  <option value="mp3_128">MP3 128k</option>
-                  <option value="wav">WAV 无损</option>
-                </select>
-              </div>
-              <div>
-                <div class="mini-field-label"><span>语速 Speed</span><span class="mini-val" id="speedVal">1.00x</span></div>
-                <input class="range-input" type="range" id="speedRange" min="0.7" max="1.4" step="0.05" value="1.0" />
-              </div>
-              <div>
-                <div class="mini-field-label"><span>表现力 Temp</span><span class="mini-val" id="tempVal">0.70</span></div>
-                <input class="range-input" type="range" id="tempRange" min="0.3" max="1.0" step="0.05" value="0.7" />
-              </div>
-              <div>
-                <div class="mini-field-label"><span>拼接停顿</span><span class="mini-val" id="gapVal">280 ms</span></div>
-                <input class="range-input" type="range" id="gapRange" min="0" max="1000" step="40" value="280" />
-              </div>
-            </div>
-
-            <!-- Hidden Top-P keeps API compatibility cleanly inside Settings -->
-            <div class="batch-progress" id="batchProgress">
-              <div class="progress-track"><div class="progress-fill" id="batchFill"></div></div>
-              <div class="progress-meta">
-                <span id="batchLabel">准备中…</span>
-                <span id="batchPct">0%</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Expandable Quick Script & SRT Composer -->
-          <div class="composer-card" id="composerCard">
-            <div class="composer-header" id="composerToggleBtn">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span class="pill brand">导入与切段</span>
-                <strong style="font-size:13.5px">粘贴长文案 / 拖入 .srt 字幕自动切分（支持中/日/英直读）</strong>
-              </div>
-              <span style="font-size:12px;color:var(--text-tertiary)" id="composerChevron">展开输入区 ▾</span>
-            </div>
-            <div class="composer-body">
-              <div class="drop-zone" id="dropZone">
-                <span>拖拽 <strong>.srt</strong> 字幕或 <strong>.txt</strong> 文案到这里，或点击选择本地文件</span>
-                <span class="pill">选择文件</span>
-                <input type="file" id="importFileInput" accept=".srt,.txt" style="display:none" />
-              </div>
-              <textarea class="textarea" id="rawScriptInput" rows="4" placeholder="在此粘贴整篇稿件（写中文念中文、写日语念日语、写英文念英文），点下方「智能分段」自动按 80~150 字切段…"></textarea>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap">
-                <span class="hint-text" style="font-size:12px;color:var(--text-tertiary)">
-                  已输入 <strong id="rawCountHint">0 字</strong> · 直接点「批量生成」也会自动切分此处文案
+        <!-- 3-Column Symmetrical Capability Matrix -->
+        <div class="cap-grid">
+          <article class="console-panel cap-card">
+            <div>
+              <div class="cap-top">
+                <span class="panel-code">01 / MULTILINGUAL ENGINE</span>
+                <span class="cap-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
                 </span>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="btn btn-sm btn-brand" id="smartSplitBtn">智能分段（80~150字）</button>
-                  <button class="btn btn-sm" id="lineSplitBtn">按换行分段</button>
-                  <button class="btn btn-sm btn-soft" id="appendSplitBtn">追加到末尾</button>
+              </div>
+              <h3 class="cap-title" style="margin-top:12px">中 / 日 / 英直读与情绪标注</h3>
+              <p class="cap-desc">模型按输入语种原生发声，支持一键插入 <code>[laughing]</code>、<code>[whispering]</code>、<code>[soft tone]</code> 精准控制语气与表演层次。</p>
+            </div>
+            <div class="cap-specs">
+              <span class="chip">ZH / JA / EN</span>
+              <span class="chip">多角色分句覆盖</span>
+            </div>
+          </article>
+
+          <article class="console-panel cap-card">
+            <div>
+              <div class="cap-top">
+                <span class="panel-code">02 / PRECISION TIMELINE</span>
+                <span class="cap-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
+                </span>
+              </div>
+              <h3 class="cap-title" style="margin-top:12px">示波器定位与单句秒级重抽</h3>
+              <p class="cap-desc">每段台词独立挂载高分屏声学波形，点击即可跳转试听；遇生僻字或语气不满意原地微调后按 <code>Ctrl+Enter</code> 单独重抽。</p>
+            </div>
+            <div class="cap-specs">
+              <span class="chip">HiDPI Canvas</span>
+              <span class="chip">Ctrl+Enter 重抽</span>
+            </div>
+          </article>
+
+          <article class="console-panel cap-card">
+            <div>
+              <div class="cap-top">
+                <span class="panel-code">03 / ZERO-FFMPEG DELIVERY</span>
+                <span class="cap-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+              </div>
+              <h3 class="cap-title" style="margin-top:12px">纯本地整轨 WAV &amp; 剪映编号包</h3>
+              <p class="cap-desc">浏览器内置 Web Audio 16-bit PCM 引擎自定义停顿间隔无缝拼接整轨，或导出 <code>001_台词.mp3</code> 分轨 ZIP 含对照文案与 SRT。</p>
+            </div>
+            <div class="cap-specs">
+              <span class="chip">16-bit PCM WAV</span>
+              <span class="chip">剪映 / PR 对轨</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Stage Pipeline Console -->
+        <div class="console-panel">
+          <div class="panel-header">
+            <div class="panel-header-left">
+              <span class="panel-code">PIPELINE</span>
+              <h2 class="panel-title">四步标准出片管线</h2>
+            </div>
+            <a class="btn btn-xs btn-soft" href="https://fish.audio/app/api-keys/" target="_blank" rel="noopener">免费创建 Fish API Key ↗</a>
+          </div>
+          <div class="pipeline-grid">
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 01</div>
+              <h4>本地绑定 API Key</h4>
+              <p>点击顶部「配置 Key」粘贴 Fish Audio 密钥，仅存本机直连官方接口，零中转风险。</p>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 02</div>
+              <h4>智能切段或拖入 SRT</h4>
+              <p>粘贴整篇长文案按 80~150 字自动断句防语调飘移，或直接导入 <code>.srt</code> 保留时间码。</p>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 03</div>
+              <h4>3 并发生成与精修</h4>
+              <p>一键批量合成全部片段，配合情绪标签与语速/表现力滑块对不满意的单句快速重抽。</p>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">STEP 04</div>
+              <h4>整轨 WAV / ZIP 交付</h4>
+              <p>输出无缝合并的整条无损音轨，或下载编号分轨压缩包直接拖入剪映 / Premiere Pro。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Runtime Architecture Strip -->
+        <div class="runtime-grid">
+          <div class="console-panel runtime-card">
+            <div class="runtime-info">
+              <span class="chip cyan">WEB RUNTIME · dubx.xioui.icu</span>
+              <h3>网页即工作台 · 零安装打开即用</h3>
+              <p>纯静态直连 Fish Audio 官方 API，Key 存本地存储，音频切片离线缓存于 IndexedDB。</p>
+            </div>
+            <button class="btn btn-primary" id="homeCardWebBtn" type="button">进入工作台 →</button>
+          </div>
+          <div class="console-panel runtime-card">
+            <div class="runtime-info">
+              <span class="chip ok">DESKTOP RUNTIME · Electron v1.2</span>
+              <h3>原生桌面客户端 · 合成即自动落盘</h3>
+              <p>支持 Windows / macOS / Linux，自定义本地输出目录并一键定位系统资源管理器。</p>
+            </div>
+            <button class="btn" id="homeCardDlBtn" type="button">获取安装包 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: PRO STUDIO DAW WORKSPACE ==================== -->
+      <section class="view-pane" id="view-studio">
+        <!-- Master Transport Bar -->
+        <div class="console-panel transport-bar">
+          <div class="transport-row">
+            <div class="transport-group">
+              <button class="btn btn-primary" id="genMissingBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>批量生成</span>
+              </button>
+              <button class="btn btn-soft" id="regenAllBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>全部重抽</span>
+              </button>
+              <button class="btn" id="playAllBtn" type="button">▶ 顺序连播</button>
+              <button class="btn" id="addSegBtn" type="button">+ 新增片段</button>
+            </div>
+            <div class="transport-group">
+              <span class="chip cyan" id="statsPill">0 / 0 就绪</span>
+              <button class="btn btn-sm" id="mergeWavBtn" type="button" title="将已生成片段按停顿间隔拼接为单条 16-bit WAV">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
+                <span>合并 WAV</span>
+              </button>
+              <button class="btn btn-sm btn-ok" id="exportZipBtn" type="button" title="导出编号分轨 + 文案/SRT 对照表">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>打包 ZIP</span>
+              </button>
+              <button class="btn btn-sm" id="openDirBtn" type="button" style="display:none" title="在资源管理器中打开输出文件夹">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>打开目录</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="batch-progress" id="batchProgress">
+            <div class="progress-track"><div class="progress-fill" id="batchFill"></div></div>
+            <div class="progress-meta">
+              <span id="batchLabel">准备中…</span>
+              <span id="batchPct">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column DAW Split: Left Inspector/Script Rack + Right Track Timeline -->
+        <div class="studio-split">
+          <!-- Left Sticky Control & Script Rack -->
+          <aside class="studio-rack">
+            <!-- Module 1: Synthesis Engine Controls -->
+            <div class="console-panel">
+              <div class="panel-header">
+                <div class="panel-header-left">
+                  <span class="panel-code">PARAMS</span>
+                  <h3 class="panel-title">引擎与音频参数</h3>
                 </div>
+                <span class="chip">s3-pro-free</span>
               </div>
-            </div>
-          </div>
 
-          <!-- Pinned Emotion Tag Ribbon -->
-          <div class="tag-ribbon">
-            <div class="tag-ribbon-list" id="emotionTagBar"></div>
-            <div class="kbd-hint">
-              <span>聚焦台词框按</span><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>单句重抽</span>
-            </div>
-          </div>
-
-          <!-- Segment Cards List -->
-          <div class="seg-list" id="segList"></div>
-        </section>
-
-        <!-- ==================== VIEW 3: VOICE CHARACTER LIBRARY ==================== -->
-        <section class="view-pane" id="view-voices">
-          <div class="porcelain-card">
-            <div class="card-head-row">
-              <div>
-                <h2 class="card-title" style="font-size:18px">添加新的 Fish Audio 音色</h2>
-                <p class="card-sub">在 <a href="https://fish.audio/zh-CN/" target="_blank" rel="noopener" style="color:var(--brand-primary);text-decoration:underline">Fish Audio 官网</a> 找到喜欢的声音，复制网址粘贴到下方即可自动提取 <code>/m/ID</code></p>
-              </div>
-              <span class="pill brand">秒换音色</span>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;align-items:end" class="voice-add-grid">
-              <div>
-                <div class="mini-field-label"><span>Fish Audio 模型网址或 32 位 ID</span></div>
-                <input class="input" id="newVoiceUrl" type="text" placeholder="https://fish.audio/zh-CN/m/d77479... 或模型 ID" />
-              </div>
-              <div>
-                <div class="mini-field-label"><span>角色昵称</span></div>
-                <input class="input" id="newVoiceName" type="text" placeholder="例：芙宁娜 / 旁白" />
-              </div>
-              <div>
-                <div class="mini-field-label"><span>风格备注</span></div>
-                <input class="input" id="newVoiceNote" type="text" placeholder="温柔 / 清亮 / 日语" />
-              </div>
-              <button class="btn btn-ink btn-sq" id="confirmAddVoiceBtn" style="height:35px">保存并启用</button>
-            </div>
-          </div>
-
-          <div class="voice-grid" id="voiceGalleryGrid"></div>
-        </section>
-
-        <!-- ==================== VIEW 4: DESKTOP DOWNLOADS ==================== -->
-        <section class="view-pane" id="view-downloads">
-          <div class="porcelain-card">
-            <div class="card-head-row">
-              <div>
-                <h2 class="card-title" style="font-size:18px">FishDub Studio 桌面端安装包（v1.1.0 正式版）</h2>
-                <p class="card-sub">由 GitHub Actions 自动编译签出 · 原生窗口无边框体验 · 生成音频直落本地硬盘目录</p>
-              </div>
-              <a class="btn btn-sm btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/latest" target="_blank" rel="noopener">查看 Release 页面 ↗</a>
-            </div>
-
-            <div class="dl-grid">
-              <div class="dl-card">
+              <div class="rack-body">
                 <div>
-                  <span class="pill brand">Windows x64</span>
-                  <h3 style="margin:12px 0 6px;font-size:17px">Windows 桌面客户端</h3>
-                  <p style="margin:0;font-size:13px;color:var(--text-secondary)">提供免安装绿色便携版（80.8 MB）与标准向导安装版（87.9 MB），支持自定义输出文件夹并一键定位资源管理器。</p>
+                  <div class="field-label"><span>项目名称</span></div>
+                  <input class="input" id="projectNameInput" type="text" placeholder="例：龙族日语台词 · 洛琪希" />
                 </div>
-                <div style="display:flex;flex-direction:column;gap:8px">
-                  <a class="btn btn-ink btn-sq" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.1.0/FishDub-Studio-1.1.0-win-x64-portable.exe" target="_blank" rel="noopener">下载绿色便携版 (.exe)</a>
-                  <a class="btn btn-sq" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.1.0/FishDub-Studio-1.1.0-win-x64-setup.exe" target="_blank" rel="noopener">下载安装向导版 (.exe)</a>
-                </div>
-              </div>
 
-              <div class="dl-card">
-                <div>
-                  <span class="pill">macOS Apple Silicon</span>
-                  <h3 style="margin:12px 0 6px;font-size:17px">macOS 客户端</h3>
-                  <p style="margin:0;font-size:13px;color:var(--text-secondary)">适用于 M1/M2/M3/M4 芯片 Mac（102.8 MB），开箱即用，与网页端共享完整音色库与本地落盘工作流。</p>
+                <div class="field-row-2">
+                  <div>
+                    <div class="field-label"><span>音频格式</span></div>
+                    <select class="select" id="formatSelect">
+                      <option value="mp3_192">MP3 192k</option>
+                      <option value="mp3_128">MP3 128k</option>
+                      <option value="wav">WAV 无损</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="field-label"><span>全局角色</span></div>
+                    <button class="btn" id="studioVoiceQuickBtn" type="button" style="width:100%;justify-content:space-between;padding:0 10px" title="点击切换全局配音音色">
+                      <span id="studioVoiceLabel" style="overflow:hidden;text-overflow:ellipsis">洛琪希</span>
+                      <span style="opacity:.6;font-size:11px">⇄</span>
+                    </button>
+                  </div>
                 </div>
-                <a class="btn btn-sq" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.1.0/FishDub-Studio-1.1.0-mac-arm64.dmg" target="_blank" rel="noopener">下载 macOS (.dmg)</a>
-              </div>
 
-              <div class="dl-card">
-                <div>
-                  <span class="pill">Linux x86_64</span>
-                  <h3 style="margin:12px 0 6px;font-size:17px">Linux 客户端</h3>
-                  <p style="margin:0;font-size:13px;color:var(--text-secondary)">单文件 AppImage（108 MB），赋予执行权限即可在主流发行版运行，零系统依赖冲突。</p>
+                <div class="field-row-2">
+                  <div>
+                    <div class="field-label"><span>语速 Speed</span><span class="field-val" id="speedVal">1.00x</span></div>
+                    <input class="range-input" type="range" id="speedRange" min="0.7" max="1.4" step="0.05" value="1.0" />
+                  </div>
+                  <div>
+                    <div class="field-label"><span>表现力 Temp</span><span class="field-val" id="tempVal">0.70</span></div>
+                    <input class="range-input" type="range" id="tempRange" min="0.3" max="1.0" step="0.05" value="0.7" />
+                  </div>
                 </div>
-                <a class="btn btn-sq" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.1.0/FishDub-Studio-1.1.0-linux-x86_64.AppImage" target="_blank" rel="noopener">下载 Linux (.AppImage)</a>
+
+                <div>
+                  <div class="field-label"><span>WAV 拼接停顿</span><span class="field-val" id="gapVal">280 ms</span></div>
+                  <input class="range-input" type="range" id="gapRange" min="0" max="1000" step="40" value="280" />
+                </div>
               </div>
             </div>
 
-            <div style="margin-top:20px">
-              <div class="mini-field-label"><span>或从开源源码本地启动</span></div>
-              <div class="code-strip">git clone https://github.com/xiu-cpu/fish-dub-studio.git &amp;&amp; cd fish-dub-studio &amp;&amp; npm run web</div>
+            <!-- Module 2: Script & SRT Ingestion Dock (Open by default for immediate efficiency) -->
+            <div class="console-panel composer-card open" id="composerCard">
+              <div class="composer-header" id="composerToggleBtn">
+                <div class="panel-header-left">
+                  <span class="panel-code">INGEST</span>
+                  <h3 class="panel-title">导入文案 / SRT 切段</h3>
+                </div>
+                <span style="font-size:11.5px;color:var(--text-tertiary)" id="composerChevron">收起 ▴</span>
+              </div>
+
+              <div class="composer-body">
+                <div class="drop-zone" id="dropZone">
+                  <span>拖入 <strong>.srt</strong> / <strong>.txt</strong> 文件</span>
+                  <span class="chip">选择文件</span>
+                  <input type="file" id="importFileInput" accept=".srt,.txt" style="display:none" />
+                </div>
+
+                <textarea class="textarea" id="rawScriptInput" rows="3" placeholder="粘贴整篇文案（写中文念中文、写日语念日语、写英文念英文），点「智能切段」或直接点顶部「批量生成」…"></textarea>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text-tertiary)">
+                  <span>字数：<strong id="rawCountHint" style="color:var(--text-primary)">0 字</strong></span>
+                  <span>推荐 80~150 字/段</span>
+                </div>
+
+                <div class="split-btn-grid">
+                  <button class="btn btn-sm btn-primary" id="smartSplitBtn" type="button">智能切段</button>
+                  <button class="btn btn-sm" id="lineSplitBtn" type="button">按换行</button>
+                  <button class="btn btn-sm btn-soft" id="appendSplitBtn" type="button">追加</button>
+                </div>
+              </div>
             </div>
+          </aside>
+
+          <!-- Right Fluid Track Timeline -->
+          <div class="studio-timeline">
+            <div class="console-panel tag-ribbon">
+              <div class="tag-ribbon-list" id="emotionTagBar"></div>
+              <div class="kbd-hint">
+                <span>聚焦台词框</span><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>单句重抽</span>
+              </div>
+            </div>
+
+            <div class="seg-list" id="segList"></div>
           </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: VOICE CHARACTER LIBRARY ==================== -->
+      <section class="view-pane" id="view-voices">
+        <div class="console-panel">
+          <div class="panel-header">
+            <div class="panel-header-left">
+              <span class="panel-code">VOICE REGISTRY</span>
+              <h2 class="panel-title">导入任意 Fish Audio 音色模型</h2>
+            </div>
+            <a class="btn btn-xs btn-soft" href="https://fish.audio/zh-CN/" target="_blank" rel="noopener">浏览 Fish 音色市场 ↗</a>
+          </div>
+
+          <div class="voice-form-grid">
+            <div>
+              <div class="field-label"><span>Fish Audio 音色网址或 32 位模型 ID</span></div>
+              <input class="input" id="newVoiceUrl" type="text" placeholder="https://fish.audio/zh-CN/m/d77479... 或 32 位 ID" />
+            </div>
+            <div>
+              <div class="field-label"><span>角色昵称</span></div>
+              <input class="input" id="newVoiceName" type="text" placeholder="例：芙宁娜 / 纪录片旁白" />
+            </div>
+            <div>
+              <div class="field-label"><span>风格备注</span></div>
+              <input class="input" id="newVoiceNote" type="text" placeholder="温柔 / 清亮 / 日语原生" />
+            </div>
+            <button class="btn btn-primary" id="confirmAddVoiceBtn" type="button">保存并启用</button>
+          </div>
+        </div>
+
+        <div class="voice-grid" id="voiceGalleryGrid"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: DESKTOP DOWNLOADS ==================== -->
+      <section class="view-pane" id="view-downloads">
+        <div class="console-panel">
+          <div class="panel-header">
+            <div class="panel-header-left">
+              <span class="panel-code">RELEASE v1.2.0</span>
+              <h2 class="panel-title">FishDub Studio 原生桌面客户端</h2>
+            </div>
+            <a class="btn btn-xs btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/latest" target="_blank" rel="noopener">全部 Release 历史 ↗</a>
+          </div>
+
+          <div class="dl-grid">
+            <article class="dl-card">
+              <div>
+                <span class="chip cyan">WINDOWS X64</span>
+                <h3>Windows 桌面版</h3>
+                <p>提供免安装绿色便携版与标准安装向导，内置原生无边框顶栏、自动读取本地 <code>.env</code> 与音频自动落盘。</p>
+                <div class="dl-specs">
+                  <span class="chip">Portable / NSIS</span>
+                  <span class="chip">Win 10 / 11</span>
+                </div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-win-x64-portable.exe" target="_blank" rel="noopener">下载绿色便携版 (.exe)</a>
+                <a class="btn" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-win-x64-setup.exe" target="_blank" rel="noopener">下载标准安装版 (.exe)</a>
+              </div>
+            </article>
+
+            <article class="dl-card">
+              <div>
+                <span class="chip">MACOS APPLE SILICON</span>
+                <h3>macOS 客户端</h3>
+                <p>适配 M1 / M2 / M3 / M4 芯片 Mac，与网页端共享完整音色库管理、高分屏示波器与本地直存工作流。</p>
+                <div class="dl-specs">
+                  <span class="chip">ARM64 DMG</span>
+                  <span class="chip">macOS 12+</span>
+                </div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-mac-arm64.dmg" target="_blank" rel="noopener">下载 macOS (.dmg)</a>
+              </div>
+            </article>
+
+            <article class="dl-card">
+              <div>
+                <span class="chip">LINUX X86_64</span>
+                <h3>Linux 客户端</h3>
+                <p>单文件 AppImage 打包，赋予执行权限即可在主流 Linux 发行版直接运行，零系统运行库依赖冲突。</p>
+                <div class="dl-specs">
+                  <span class="chip">AppImage</span>
+                  <span class="chip">零系统依赖</span>
+                </div>
+              </div>
+              <div class="dl-actions">
+                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-linux-x86_64.AppImage" target="_blank" rel="noopener">下载 Linux (.AppImage)</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="cli-box">
+            <div class="cli-head">
+              <div class="cli-dots"><span></span><span></span><span></span><strong style="margin-left:6px">SOURCE QUICKSTART</strong></div>
+              <button class="btn btn-xs btn-ghost" id="copyCliBtn" type="button" style="color:#38BDF8">复制命令</button>
+            </div>
+            <div class="cli-code" id="cliCmdText">git clone https://github.com/xiu-cpu/fish-dub-studio.git &amp;&amp; cd fish-dub-studio &amp;&amp; npm run web</div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <!-- Settings & API Key Modal -->
@@ -526,45 +544,45 @@
     <div class="modal-card">
       <div class="modal-head">
         <span>API Key 与高级参数</span>
-        <button class="btn btn-xs btn-ghost" id="closeSettingsBtn">✕</button>
+        <button class="btn btn-xs btn-ghost" id="closeSettingsBtn" type="button">✕</button>
       </div>
       <div class="modal-body">
-        <div style="margin-bottom:14px">
-          <div class="mini-field-label">
+        <div>
+          <div class="field-label">
             <span>Fish Audio API Key</span>
-            <a href="https://fish.audio/app/api-keys/" target="_blank" rel="noopener" style="color:var(--brand-primary)">前往免费创建 Key ↗</a>
+            <a href="https://fish.audio/app/api-keys/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">前往免费创建 Key ↗</a>
           </div>
           <input class="input" id="apiKeyInput" type="password" placeholder="粘贴 sk-fish-...（留空保持现有 Key 不变）" />
-          <div class="hint-text" id="apiKeyHint" style="margin-top:6px;font-size:12px;color:var(--text-tertiary)"></div>
+          <div id="apiKeyHint" style="margin-top:6px;font-size:12px;color:var(--text-tertiary)"></div>
         </div>
 
-        <div style="margin-bottom:14px">
-          <div class="mini-field-label"><span>稳定性 Top-P</span><span class="mini-val" id="topPVal">0.70</span></div>
+        <div>
+          <div class="field-label"><span>稳定性 Top-P</span><span class="field-val" id="topPVal">0.70</span></div>
           <input class="range-input" type="range" id="topPRange" min="0.4" max="1.0" step="0.05" value="0.7" />
         </div>
 
-        <div id="desktopDirField" style="display:none;margin-bottom:14px">
-          <div class="mini-field-label">
+        <div id="desktopDirField" style="display:none">
+          <div class="field-label">
             <span>桌面端本地输出目录</span>
             <button class="btn btn-xs btn-soft" id="chooseDirBtn" type="button">更改目录</button>
           </div>
-          <div class="code-strip" id="desktopDirPath" style="font-size:11.5px"></div>
+          <div class="code-strip" id="desktopDirPath"></div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-hairline)">
-          <span style="font-size:12px;color:var(--text-tertiary)">需要重新试听内置洛琪希示例？</span>
-          <button class="btn btn-xs" id="resetDemoBtn" type="button">恢复 3 段演示</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border-subtle)">
+          <span style="font-size:12px;color:var(--text-tertiary)">重新载入内置 3 段洛琪希日语实录示例？</span>
+          <button class="btn btn-xs" id="resetDemoBtn" type="button">恢复内置示例</button>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-sm" id="cancelSettingsBtn">取消</button>
-        <button class="btn btn-sm btn-ink" id="saveSettingsBtn">保存设置</button>
+        <button class="btn btn-sm" id="cancelSettingsBtn" type="button">取消</button>
+        <button class="btn btn-sm btn-primary" id="saveSettingsBtn" type="button">保存设置</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=2.0.0"></script>
 </body>
 </html>

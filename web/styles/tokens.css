@@ -1,46 +1,121 @@
 /* ============================================================================
-   FishDub Studio Design Tokens — Ice-Crystal Editorial + Liquid Glass Capsule
-   Zero backdrop-filter · Pure multi-layer specular gradients & inset highlights
-   Default: Light Ice-Crystal (Porcelain) | Toggle: Dark Ice-Crystal (Obsidian)
+   FishDub Studio v2.0 Design Tokens — Obsidian Acoustic Console
+   Original High-Tech Audio Workstation Aesthetic · Zero backdrop-filter
+   Default: Dark Obsidian Tech Console | Toggle: Light Lab Precision Mode
    ============================================================================ */
 
-:root {
+:root,
+[data-theme="dark"] {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-serif: "Georgia", "Times New Roman", "Songti SC", serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
 
-  --radius-xs: 8px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 22px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ---- Light Ice-Crystal (Default, matching Visa Atlas & Liquid Glass Light) ---- */
-  --bg-canvas: #F4F7FC;
-  --bg-shell: linear-gradient(180deg, #F8FAFE 0%, #F2F6FC 100%);
-  --bg-topbar: rgba(244, 247, 252, 0.96);
-  --surface-card: #FFFFFF;
-  --surface-subtle: #F8FAFD;
-  --surface-muted: #EEF3FA;
+  /* ---- Dark Obsidian Tech Console (Default) ---- */
+  --bg-canvas: #060911;
+  --bg-grid-line: rgba(148, 163, 184, 0.042);
+  --bg-stage-glow: radial-gradient(ellipse 72% 44% at 50% -12%, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.06) 46%, transparent 74%);
+  --bg-topbar: rgba(7, 11, 20, 0.96);
+
+  --surface-panel: #0B1120;
+  --surface-panel-top: linear-gradient(180deg, rgba(19, 28, 49, 0.94) 0%, rgba(11, 17, 32, 0.98) 100%);
+  --surface-elevated: #10192D;
+  --surface-well: #060A14;
+  --surface-hover: #142038;
+  --surface-input: #070C17;
+
+  --border-hairline: rgba(148, 163, 184, 0.13);
+  --border-subtle: rgba(148, 163, 184, 0.08);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --border-accent: rgba(34, 211, 238, 0.42);
+  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+
+  --accent-cyan: #22D3EE;
+  --accent-blue: #38BDF8;
+  --accent-indigo: #818CF8;
+  --accent-grad: linear-gradient(135deg, #06B6D4 0%, #2563EB 56%, #6366F1 100%);
+  --accent-grad-hover: linear-gradient(135deg, #22D3EE 0%, #3B82F6 56%, #818CF8 100%);
+  --accent-soft: rgba(34, 211, 238, 0.11);
+  --accent-soft-border: rgba(34, 211, 238, 0.28);
+  --accent-text-on: #04101A;
+
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.12);
+  --ok-border: rgba(16, 185, 129, 0.34);
+
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(245, 158, 11, 0.34);
+
+  --danger: #F43F5E;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --danger-border: rgba(244, 63, 94, 0.36);
+
+  --shadow-panel: 0 20px 44px -24px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.32), 0 12px 32px -12px rgba(6, 182, 212, 0.34);
+
+  /* Specular Nav Capsule & Active Telemetry Ring (Zero backdrop-filter) */
+  --nav-track-bg: #080D18;
+  --nav-active-bg: linear-gradient(180deg, rgba(34, 211, 238, 0.18) 0%, rgba(59, 130, 246, 0.11) 52%, rgba(99, 102, 241, 0.14) 100%);
+  --nav-active-sh:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(56, 189, 248, 0.32),
+    0 6px 16px -6px rgba(6, 182, 212, 0.36);
+  --nav-run-ring: conic-gradient(#06B6D4 0deg, #38BDF8 120deg, #818CF8 220deg, #F472B6 300deg, #06B6D4 360deg);
+  --nav-run-core: #0B1120;
+
+  /* Hardware OLED Oscilloscope Surface (always dark instrument display for crisp cyan signal) */
+  --scope-bg: #050912;
+  --scope-border: rgba(56, 189, 248, 0.20);
+  --scope-grid: rgba(56, 189, 248, 0.08);
+  --scope-text: #E2E8F0;
+  --scope-muted: #64748B;
+}
+
+/* ---- Light Lab Precision Mode (1-Click Toggle) ---- */
+[data-theme="light"] {
+  --bg-canvas: #EEF3F9;
+  --bg-grid-line: rgba(15, 23, 42, 0.042);
+  --bg-stage-glow: radial-gradient(ellipse 76% 42% at 50% -10%, rgba(14, 165, 233, 0.13), rgba(99, 102, 241, 0.05) 48%, transparent 74%);
+  --bg-topbar: rgba(244, 248, 253, 0.96);
+
+  --surface-panel: #FFFFFF;
+  --surface-panel-top: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+  --surface-elevated: #F8FAFD;
+  --surface-well: #F1F5FA;
+  --surface-hover: #EBF1F8;
   --surface-input: #FFFFFF;
 
-  --border-hairline: rgba(15, 23, 42, 0.075);
-  --border-strong: rgba(15, 23, 42, 0.13);
-  --border-accent: rgba(37, 99, 235, 0.28);
+  --border-hairline: rgba(15, 23, 42, 0.10);
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-accent: rgba(2, 132, 199, 0.36);
+  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-tertiary: #64748B;
 
-  --brand-primary: #2563EB;
-  --brand-primary-hover: #1D4ED8;
-  --brand-soft: rgba(37, 99, 235, 0.09);
-  --brand-ink: #0F172A;
-  --brand-ink-hover: #1E293B;
-  --brand-ink-text: #FFFFFF;
+  --accent-cyan: #0284C7;
+  --accent-blue: #0EA5E9;
+  --accent-indigo: #4F46E5;
+  --accent-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 56%, #4F46E5 100%);
+  --accent-grad-hover: linear-gradient(135deg, #0369A1 0%, #1D4ED8 56%, #4338CA 100%);
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --accent-soft-border: rgba(2, 132, 199, 0.26);
+  --accent-text-on: #FFFFFF;
 
   --ok: #059669;
   --ok-soft: #ECFDF5;
@@ -54,142 +129,23 @@
   --danger-soft: #FEF2F2;
   --danger-border: #FECACA;
 
-  --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.05);
-  --shadow-hover: 0 18px 36px -16px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.18);
+  --shadow-panel: 0 14px 32px -18px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-glow: 0 0 0 1px rgba(2, 132, 199, 0.30), 0 12px 28px -12px rgba(2, 132, 199, 0.22);
 
-  /* Liquid Glass Specular Variables (Light) */
-  --lg-radius: 14px;
-  --lg-text-color: #0F172A;
-  --lg-text-muted: #5B6B82;
-  --lg-bg: rgba(248, 251, 255, 0.95);
+  --nav-track-bg: #E6EDF6;
+  --nav-active-bg: linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 100%);
+  --nav-active-sh:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(148, 163, 184, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.09),
+    0 5px 14px -5px rgba(15, 23, 42, 0.12);
+  --nav-run-ring: conic-gradient(#0284C7 0deg, #2563EB 120deg, #6366F1 220deg, #EC4899 300deg, #0284C7 360deg);
+  --nav-run-core: #FFFFFF;
 
-  --lg-hv-bg: rgba(255, 255, 255, 0.82);
-  --lg-hv-img: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.52) 44%, rgba(232, 240, 254, 0.24) 100%);
-  --lg-hv-sh:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 1px rgba(148, 163, 184, 0.14),
-    0 0 0 1px rgba(15, 23, 42, 0.055),
-    0 4px 12px -4px rgba(15, 23, 42, 0.07);
-
-  --lg-sel-img: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.82) 34%, rgba(243, 247, 253, 0.62) 68%, rgba(232, 240, 252, 0.68) 100%);
-  --lg-sel-sh:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1.5px 1px rgba(148, 163, 184, 0.2),
-    inset 1.5px 0 0 rgba(255, 255, 255, 0.92),
-    inset -1.5px 0 0 rgba(255, 255, 255, 0.82),
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 8px 20px -6px rgba(15, 23, 42, 0.11),
-    0 2px 5px rgba(15, 23, 42, 0.04);
-
-  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.26) 54%, transparent 100%);
-
-  --lg-run-wash:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.56) 30%, rgba(235, 244, 255, 0.30) 66%, rgba(214, 232, 255, 0.44) 100%),
-    linear-gradient(108deg, rgba(56, 189, 248, 0.14) 0%, rgba(59, 130, 246, 0.10) 42%, rgba(124, 58, 237, 0.075) 76%, rgba(56, 189, 248, 0.09) 100%);
-  --lg-run-sh:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1.5px 1px rgba(59, 130, 246, 0.16),
-    inset 1.5px 0 0 rgba(255, 255, 255, 0.90),
-    inset -1.5px 0 0 rgba(255, 255, 255, 0.76),
-    0 0 0 1px rgba(37, 99, 235, 0.22),
-    0 8px 20px -5px rgba(37, 99, 235, 0.16),
-    0 2px 6px rgba(15, 23, 42, 0.07);
-
-  --lg-run-bar: linear-gradient(180deg, #38BDF8 0%, #2563EB 52%, #7C3AED 100%);
-  --lg-run-ring: conic-gradient(#2563EB 0deg, #7C3AED 108deg, #EA4335 212deg, #D97706 304deg, #2563EB 360deg);
-  --lg-run-core: #FFFFFF;
-  --lg-run-star: #2563EB;
-  --lg-run-star-sh: 0 0 6px rgba(37, 99, 235, 0.65);
-  --lg-run-glow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 0 8px rgba(37, 99, 235, 0.22);
-
-  --lg-pill-bg: rgba(15, 23, 42, 0.055);
-  --lg-pill-sel-bg: rgba(29, 78, 216, 0.10);
-}
-
-/* ---- Dark Ice-Crystal (Obsidian, matching Visa Atlas Dark & Liquid Glass Dark) ---- */
-[data-theme="dark"] {
-  --bg-canvas: #090C12;
-  --bg-shell: linear-gradient(180deg, #0D111A 0%, #0A0E16 100%);
-  --bg-topbar: rgba(9, 12, 18, 0.96);
-  --surface-card: #131926;
-  --surface-subtle: #171F30;
-  --surface-muted: #1E293B;
-  --surface-input: #0D121D;
-
-  --border-hairline: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --border-accent: rgba(96, 165, 250, 0.36);
-
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-tertiary: #94A3B8;
-
-  --brand-primary: #60A5FA;
-  --brand-primary-hover: #3B82F6;
-  --brand-soft: rgba(96, 165, 250, 0.14);
-  --brand-ink: #F8FAFC;
-  --brand-ink-hover: #E2E8F0;
-  --brand-ink-text: #090C12;
-
-  --ok: #34D399;
-  --ok-soft: rgba(16, 185, 129, 0.14);
-  --ok-border: rgba(52, 211, 153, 0.32);
-
-  --warn: #FBBF24;
-  --warn-soft: rgba(245, 158, 11, 0.14);
-  --warn-border: rgba(251, 191, 36, 0.32);
-
-  --danger: #F87171;
-  --danger-soft: rgba(239, 68, 68, 0.16);
-  --danger-border: rgba(248, 113, 113, 0.32);
-
-  --shadow-card: 0 18px 38px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --shadow-hover: 0 24px 48px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(96, 165, 250, 0.24);
-
-  /* Liquid Glass Specular Variables (Dark) */
-  --lg-text-color: #F3F4F6;
-  --lg-text-muted: #9CA3AF;
-  --lg-bg: rgba(28, 35, 52, 0.86);
-
-  --lg-hv-bg: rgba(255, 255, 255, 0.075);
-  --lg-hv-img: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(148, 185, 255, 0.04) 100%);
-  --lg-hv-sh:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 4px 12px -4px rgba(0, 0, 0, 0.42);
-
-  --lg-sel-img: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.045) 38%, rgba(255, 255, 255, 0.01) 68%, rgba(148, 185, 255, 0.08) 100%);
-  --lg-sel-sh:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1.5px 1px rgba(0, 0, 0, 0.45),
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset -1px 0 0 rgba(255, 255, 255, 0.10),
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 8px 20px -6px rgba(0, 0, 0, 0.55),
-    0 2px 6px rgba(0, 0, 0, 0.32);
-
-  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
-
-  --lg-run-wash:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.045) 36%, rgba(255, 255, 255, 0.01) 66%, rgba(120, 175, 255, 0.085) 100%),
-    linear-gradient(108deg, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.11) 48%, rgba(168, 85, 247, 0.06) 85%, transparent);
-  --lg-run-sh:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -1.5px 1px rgba(0, 0, 0, 0.48),
-    inset 1px 0 0 rgba(125, 211, 252, 0.22),
-    inset -1px 0 0 rgba(167, 139, 250, 0.14),
-    0 0 0 1px rgba(96, 165, 250, 0.28),
-    0 8px 22px -6px rgba(37, 99, 235, 0.32),
-    0 3px 8px rgba(0, 0, 0, 0.38);
-
-  --lg-run-bar: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 34%, #3B82F6 68%, #8B5CF6 100%);
-  --lg-run-ring: conic-gradient(#1B49B2 0deg, #3186FF 150deg, #5CC6FC 232deg, #9B72CB 276deg, #EA4335 308deg, #FBBC04 334deg, #EAF4FF 350deg, #1B49B2 360deg);
-  --lg-run-core: #0F131D;
-  --lg-run-star: #DCEEFF;
-  --lg-run-star-sh: 0 0 5px rgba(92, 198, 252, 0.78);
-  --lg-run-glow: 0 0 7px rgba(49, 134, 255, 0.30);
-
-  --lg-pill-bg: rgba(255, 255, 255, 0.08);
-  --lg-pill-sel-bg: rgba(96, 165, 250, 0.18);
+  /* Hardware OLED Oscilloscope remains crisp dark instrument display in Light Mode too */
+  --scope-bg: #090F1C;
+  --scope-border: rgba(15, 23, 42, 0.16);
+  --scope-grid: rgba(56, 189, 248, 0.09);
+  --scope-text: #F1F5F9;
+  --scope-muted: #94A3B8;
 }

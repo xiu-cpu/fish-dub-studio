@@ -104,14 +104,14 @@ function createWindow() {
     height: 860,
     minWidth: 960,
     minHeight: 640,
-    backgroundColor: '#F4F7FC',
+    backgroundColor: '#060911',
     icon: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined,
     title: 'FishDub Studio',
     titleBarStyle: 'hidden',
     titleBarOverlay: {
-      color: '#F4F7FC',
-      symbolColor: '#334155',
-      height: 57,
+      color: '#070B14',
+      symbolColor: '#94A3B8',
+      height: 58,
     },
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
@@ -204,9 +204,9 @@ ipcMain.handle('fishdub:save-merged', (_ev, { projectName, filename, bytes }) =>
 ipcMain.handle('fishdub:set-theme', (_ev, theme) => {
   if (!mainWindow || typeof mainWindow.setTitleBarOverlay !== 'function') return;
   if (theme === 'light') {
-    mainWindow.setTitleBarOverlay({ color: '#F4F7FC', symbolColor: '#334155', height: 57 });
+    mainWindow.setTitleBarOverlay({ color: '#F4F8FD', symbolColor: '#334155', height: 58 });
   } else {
-    mainWindow.setTitleBarOverlay({ color: '#090C12', symbolColor: '#94A3B8', height: 57 });
+    mainWindow.setTitleBarOverlay({ color: '#070B14', symbolColor: '#94A3B8', height: 58 });
   }
 });
 

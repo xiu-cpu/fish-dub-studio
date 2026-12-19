@@ -1,4 +1,4 @@
-// FishDub Studio — Ice-Crystal Editorial & Liquid Glass Frontend Controller
+// FishDub Studio v2.0 — Obsidian Acoustic Console Frontend Controller
 
 import { buildZipBlob } from './zip.js';
 import {
@@ -49,7 +49,7 @@ const VIEW_TITLES = {
   downloads: '客户端下载',
 };
 
-let runtime = { mode: 'static-web', hasEnvKey: false, apiKeyMasked: '', outputDir: '', version: '1.1.0' };
+let runtime = { mode: 'static-web', hasEnvKey: false, apiKeyMasked: '', outputDir: '', version: '1.2.0' };
 let state = loadSavedState();
 let currentTheme = getSavedTheme();
 let currentView = 'home';
@@ -88,11 +88,13 @@ function formatScriptWithTags(text) {
 }
 
 function applyTheme(theme) {
-  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  currentTheme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', currentTheme);
   setSavedTheme(currentTheme);
-  $('themeIconWrap').innerHTML = currentTheme === 'light' ? MOON_SVG : SUN_SVG;
-  $('themeToggleText').textContent = currentTheme === 'light' ? '切换深色冰晶主题' : '切换浅色冰晶主题';
+  const iconWrap = $('themeIconWrap');
+  if (iconWrap) iconWrap.innerHTML = currentTheme === 'dark' ? SUN_SVG : MOON_SVG;
+  const toggleBtn = $('themeToggleBtn');
+  if (toggleBtn) toggleBtn.title = currentTheme === 'dark' ? '切换浅色实验室模式' : '切换深色科技控制台';
   if (isDesktopApp() && window.fishDubDesktop.setTheme) {
     window.fishDubDesktop.setTheme(currentTheme);
   }
@@ -105,16 +107,16 @@ function syncSidebarRunningState() {
   const studioBtn = $('navStudioBtn');
   const spinner = $('sbStudioSpinner');
   const badge = $('sbSegBadge');
+  if (!studioBtn) return;
 
   studioBtn.classList.toggle('running', isBusy);
   if (isBusy) {
-    studioBtn.classList.remove('selected');
-    spinner.style.display = 'inline-flex';
-    badge.style.display = 'none';
+    if (spinner) spinner.style.display = 'inline-flex';
+    if (badge) badge.style.display = 'none';
   } else {
-    spinner.style.display = 'none';
-    badge.style.display = '';
-    studioBtn.classList.toggle('selected', currentView === 'studio');
+    if (spinner) spinner.style.display = 'none';
+    if (badge) badge.style.display = '';
+    studioBtn.classList.toggle('active', currentView === 'studio');
   }
 }
 
@@ -125,13 +127,16 @@ function setView(view) {
   for (const v of ['home', 'studio', 'voices', 'downloads']) {
     $(`view-${v}`)?.classList.toggle('active', v === valid);
   }
-  document.querySelectorAll('.lg-sidebar-row[data-view]').forEach((btn) => {
-    btn.classList.toggle('selected', btn.dataset.view === valid);
+  document.querySelectorAll('.cmd-nav-item[data-view]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === valid);
   });
   syncSidebarRunningState();
 
-  $('breadcrumbTitle').textContent = VIEW_TITLES[valid] || 'FishDub Studio';
-  $('topPrimaryBtn').textContent = valid === 'studio' ? '⚡ 批量生成' : '进入工作台 →';
+  const topBtn = $('topPrimaryBtn');
+  if (topBtn) {
+    topBtn.style.display = valid === 'studio' ? 'none' : '';
+    topBtn.textContent = '进入工作台 →';
+  }
 
   if (valid === 'studio') {
     stopHeroPlayback();
@@ -148,29 +153,30 @@ function updateRuntimeBadges() {
   const badge = $('runtimeBadge');
   if (runtime.mode === 'desktop') {
     document.body.classList.add('is-desktop');
-    badge.textContent = `v${runtime.version}`;
+    badge.textContent = `DESKTOP v${runtime.version}`;
     $('openDirBtn').style.display = '';
     $('desktopDirField').style.display = '';
     $('desktopDirPath').textContent = runtime.outputDir || '默认输出目录';
   } else if (runtime.mode === 'local-web') {
-    badge.textContent = 'Local';
+    badge.textContent = 'LOCAL';
     $('openDirBtn').style.display = '';
   } else {
-    badge.textContent = 'v1.1 官网';
+    badge.textContent = 'v1.2 WEB';
   }
 
   const browserKey = getBrowserApiKey();
   const hasKey = Boolean(browserKey || runtime.hasEnvKey);
   const dotColor = hasKey ? 'var(--ok)' : 'var(--warn)';
   $('apiDot').style.color = dotColor;
-  $('sbKeyDot').style.color = dotColor;
-  $('apiBtnText').textContent = hasKey ? (browserKey ? 'Key 已保存' : '本地 Key 就绪') : '配置 Key';
-  $('sbKeyLabel').textContent = hasKey ? 'Key 就绪' : '配置 Key';
+  $('apiBtnText').textContent = hasKey ? (browserKey ? 'Key 已保存' : 'Key 就绪') : '配置 Key';
 
   const curVoice = state.voices.find((v) => v.id === state.project.voiceId) || state.voices[0];
-  $('topVoiceLabel').textContent = curVoice ? curVoice.name.replace(/（默认）/, '') : '选择音色';
+  const shortVoice = curVoice ? curVoice.name.replace(/（默认）/, '') : '选择音色';
+  $('topVoiceLabel').textContent = shortVoice;
+  const studioVoiceEl = $('studioVoiceLabel');
+  if (studioVoiceEl) studioVoiceEl.textContent = shortVoice.split('·')[0].trim();
   $('sbVoiceBadge').textContent = String(state.voices.length);
-  $('sbSegBadge').textContent = `${state.project.segments.length} 段`;
+  $('sbSegBadge').textContent = String(state.project.segments.length);
 }
 
 /* ==================== HERO FLOATING LIVE AUDITION ==================== */
@@ -191,8 +197,8 @@ function drawHeroWaveform(progress = 0) {
   const canvas = $('heroWaveCanvas');
   const entry = heroClipCache.get(heroDemoIdx);
   if (!canvas || !entry) return;
-  // Floating hero bar is always crisp porcelain white, so always draw with light palette
-  drawWaveform(canvas, entry.peaks, progress, 'light');
+  // Hardware OLED oscilloscope screen is always deep dark for vivid cyan-indigo signal
+  drawWaveform(canvas, entry.peaks, progress, 'dark');
 }
 
 function stopHeroPlayback() {
@@ -213,10 +219,10 @@ function stopHeroPlayback() {
 async function selectHeroDemo(idx) {
   stopHeroPlayback();
   heroDemoIdx = idx;
-  document.querySelectorAll('#heroDemoTabs .banner-chip[data-demo-idx]').forEach((el) => {
+  document.querySelectorAll('#heroDemoTabs .deck-track-btn[data-demo-idx]').forEach((el) => {
     el.classList.toggle('active', Number(el.dataset.demoIdx) === idx);
   });
-  $('heroDemoScript').innerHTML = `试听台词：${formatScriptWithTags(DEFAULT_DEMO_SEGMENTS[idx].text)}`;
+  $('heroDemoScript').innerHTML = formatScriptWithTags(DEFAULT_DEMO_SEGMENTS[idx].text);
   try {
     const entry = await ensureHeroClip(idx);
     $('heroWaveTime').textContent = `00:00 / ${formatTime(entry.duration)}`;
@@ -407,28 +413,37 @@ async function togglePlayAll() {
 /* ==================== RENDERING ==================== */
 function renderVoiceGallery() {
   const grid = $('voiceGalleryGrid');
-  grid.innerHTML = state.voices.map((v, idx) => {
+  const cardsHtml = state.voices.map((v, idx) => {
     const active = v.id === state.project.voiceId;
     return `
-      <article class="voice-gallery-card ${active ? 'active' : ''}">
+      <article class="voice-card ${active ? 'active' : ''}">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <h3 style="margin:0;font-size:16px;font-weight:750">${esc(v.name)}</h3>
-            ${active ? '<span class="pill brand">当前默认</span>' : (v.builtin ? '<span class="pill">内置</span>' : '')}
+            <h3 style="margin:0;font-size:15.5px;font-weight:750">${esc(v.name)}</h3>
+            ${active ? '<span class="chip cyan">ACTIVE</span>' : (v.builtin ? '<span class="chip">BUILT-IN</span>' : '')}
           </div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-tertiary);margin-top:6px">ID: ${esc(v.id)}</div>
-          <p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary)">${esc(v.note || '自定义 Fish Audio 角色音色 · 支持中/日/英多语种文本直读')}</p>
+          <div class="voice-id-chip">REF // ${esc(v.id)}</div>
+          <p style="margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--text-secondary)">${esc(v.note || '自定义 Fish Audio 角色音色 · 支持中/日/英多语种文本直读')}</p>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <div class="voice-card-foot">
           <div style="display:flex;gap:8px">
-            <button class="btn btn-sm ${active ? 'btn-soft' : 'btn-ink'}" data-use-voice="${esc(v.id)}">${active ? '✓ 正在使用' : '设为全局默认'}</button>
-            <button class="btn btn-sm" data-goto-studio-voice="${esc(v.id)}">去工作台配音 →</button>
+            <button class="btn btn-sm ${active ? 'btn-soft' : 'btn-primary'}" data-use-voice="${esc(v.id)}">${active ? '✓ 当前默认' : '设为默认'}</button>
+            <button class="btn btn-sm" data-goto-studio-voice="${esc(v.id)}">去配音 →</button>
           </div>
           ${v.builtin ? '' : `<button class="btn btn-xs btn-danger-ghost" data-del-voice="${idx}">删除</button>`}
         </div>
       </article>
     `;
   }).join('');
+  const addSlotHtml = `
+    <button type="button" class="voice-ghost-slot" id="focusAddVoiceSlot">
+      <span class="chip cyan">+ ADD VOICE</span>
+      <strong style="font-size:14.5px;color:var(--text-primary)">导入更多 Fish Audio 角色音色</strong>
+      <span style="font-size:12.5px;line-height:1.6">在官网复制任意 <code>/m/模型ID</code> 粘贴到上方注册栏，支持不同台词卡片独立切换角色。</span>
+    </button>
+  `;
+  grid.innerHTML = cardsHtml + addSlotHtml;
+  $('focusAddVoiceSlot')?.addEventListener('click', () => $('newVoiceUrl')?.focus());
   updateRuntimeBadges();
 }
 
@@ -453,7 +468,7 @@ function updateStatsPill() {
   const segs = state.project.segments;
   const ready = segs.filter((s) => clipCache.has(s.id)).length;
   $('statsPill').textContent = `${ready} / ${segs.length} 就绪`;
-  $('sbSegBadge').textContent = `${segs.length} 段`;
+  $('sbSegBadge').textContent = String(segs.length);
 }
 
 function renderSegments() {
@@ -482,16 +497,16 @@ function renderSegments() {
       <article class="seg-card" id="card_${esc(seg.id)}" data-seg-id="${esc(seg.id)}">
         <div class="seg-head">
           <div class="seg-meta-left">
-            <span class="seg-index">${num}</span>
+            <span class="seg-index">CH ${num}</span>
             <span class="seg-count ${cLen > 155 ? 'long' : ''}">${cLen} 字${cLen > 155 ? ' · 偏长' : ''}</span>
             ${seg.timecode ? `<span class="seg-tc">${esc(seg.timecode)}</span>` : ''}
-            ${meta?.isDemo ? `<span class="pill ok" style="padding:1px 8px;font-size:11px">内置示例</span>` : ''}
+            ${meta?.isDemo ? `<span class="chip ok" style="padding:1px 7px;font-size:10.5px">DEMO</span>` : ''}
           </div>
           <div class="seg-tools">
             <select class="select seg-voice-sel" data-action="voice" data-id="${esc(seg.id)}" title="单句角色覆盖">${voiceOpts}</select>
-            <button class="btn btn-icon btn-ghost" data-action="up" data-id="${esc(seg.id)}" ${idx === 0 ? 'disabled' : ''} title="上移">↑</button>
-            <button class="btn btn-icon btn-ghost" data-action="down" data-id="${esc(seg.id)}" ${idx === segs.length - 1 ? 'disabled' : ''} title="下移">↓</button>
-            <button class="btn btn-icon btn-danger-ghost" data-action="del" data-id="${esc(seg.id)}" title="删除">✕</button>
+            <button class="btn btn-icon-sm btn-ghost" data-action="up" data-id="${esc(seg.id)}" ${idx === 0 ? 'disabled' : ''} title="上移">↑</button>
+            <button class="btn btn-icon-sm btn-ghost" data-action="down" data-id="${esc(seg.id)}" ${idx === segs.length - 1 ? 'disabled' : ''} title="下移">↓</button>
+            <button class="btn btn-icon-sm btn-danger-ghost" data-action="del" data-id="${esc(seg.id)}" title="删除">✕</button>
           </div>
         </div>
 
@@ -510,8 +525,8 @@ function renderSegments() {
           <div class="seg-actions-right">
             ${clip ? `<span class="clip-meta-txt">${esc(kb + latency)}</span>` : ''}
             ${clip ? `<button class="btn btn-xs" data-action="dl" data-id="${esc(seg.id)}" title="下载单段 ${ext.toUpperCase()}">下载</button>` : ''}
-            <button class="btn btn-sm ${clip ? 'btn-soft' : 'btn-ink'}" data-action="gen" data-id="${esc(seg.id)}">
-              ${clip ? '↻ 重抽' : '⚡ 生成'}
+            <button class="btn btn-sm ${clip ? 'btn-soft' : 'btn-primary'}" data-action="gen" data-id="${esc(seg.id)}">
+              ${clip ? '↻ 重抽' : '▶ 生成'}
             </button>
           </div>
         </div>
@@ -596,7 +611,7 @@ async function generateOne(segId) {
 
   if (!res.ok) {
     card?.classList.remove('busy');
-    if (genBtn) { genBtn.disabled = false; genBtn.textContent = clipCache.has(seg.id) ? '↻ 重抽' : '⚡ 生成'; }
+    if (genBtn) { genBtn.disabled = false; genBtn.textContent = clipCache.has(seg.id) ? '↻ 重抽' : '▶ 生成'; }
     if (playerZone) playerZone.innerHTML = `<span class="seg-err-msg">生成失败：${esc(res.error)}</span>`;
     if (res.status === 401) openSettingsModal();
     return false;
@@ -632,7 +647,7 @@ async function generateBatch(forceAll = false) {
       rawTa.value = '';
       $('rawCountHint').textContent = '0 字';
       $('composerCard').classList.remove('open');
-      $('composerChevron').textContent = '展开输入区 ▾';
+      $('composerChevron').textContent = '展开 ▾';
       saveState(state);
       renderSegments();
       toast(`已自动切分你粘贴的文案（${parts.length} 段）并开始配音`);
@@ -763,7 +778,7 @@ async function exportMergedWav() {
     toast(`合并失败：${err.message}`);
   } finally {
     btn.disabled = false;
-    btn.textContent = '🎵 合并 WAV';
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg><span>合并 WAV</span>`;
   }
 }
 
@@ -818,31 +833,32 @@ function makeSegment(text, timecode = '') {
 
 /* ==================== EVENT BINDINGS ==================== */
 function bindEvents() {
-  // Sidebar navigation
-  $('sbBrandCard').addEventListener('click', () => setView('home'));
-  document.querySelectorAll('.lg-sidebar-row[data-view]').forEach((btn) => {
+  // Top Command Bar Navigation
+  $('brandHomeBtn').addEventListener('click', () => setView('home'));
+  document.querySelectorAll('.cmd-nav-item[data-view]').forEach((btn) => {
     btn.addEventListener('click', () => setView(btn.dataset.view));
   });
-  $('segFreeBtn').addEventListener('click', () => toast('已锁定 s3-pro-free 免费层（不扣网页 8,000 积分）'));
-  $('segKeyBtn').addEventListener('click', openSettingsModal);
-  $('themeToggleBtn').addEventListener('click', () => applyTheme(currentTheme === 'light' ? 'dark' : 'light'));
+  $('themeToggleBtn').addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
 
   // Topbar actions
   $('topVoiceBtn').addEventListener('click', () => setView('voices'));
+  $('studioVoiceQuickBtn')?.addEventListener('click', () => setView('voices'));
   $('apiStatusBtn').addEventListener('click', openSettingsModal);
   $('topPrimaryBtn').addEventListener('click', () => {
     if (currentView === 'studio') generateBatch(false);
     else setView('studio');
   });
 
-  // Home CTA & Hero Demo
+  // Home CTA & Hero Live Acoustic Deck
   $('heroLaunchStudioBtn').addEventListener('click', () => setView('studio'));
+  $('heroDownloadsBtn')?.addEventListener('click', () => setView('downloads'));
   $('heroJumpVoicesChip').addEventListener('click', () => setView('voices'));
+  $('heroEditInStudioBtn')?.addEventListener('click', () => setView('studio'));
   $('homeCardWebBtn').addEventListener('click', () => setView('studio'));
   $('homeCardDlBtn').addEventListener('click', () => setView('downloads'));
 
   $('heroDemoTabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.banner-chip[data-demo-idx]');
+    const btn = e.target.closest('.deck-track-btn[data-demo-idx]');
     if (btn) selectHeroDemo(Number(btn.dataset.demoIdx));
   });
   $('heroPlayBtn').addEventListener('click', toggleHeroPlay);
@@ -857,10 +873,22 @@ function bindEvents() {
     }
   });
 
+  // Downloads CLI Copy
+  $('copyCliBtn')?.addEventListener('click', async () => {
+    const txt = $('cliCmdText')?.textContent?.trim();
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast('已复制源码启动命令');
+    } catch {
+      toast('复制失败，请手动选中复制');
+    }
+  });
+
   // Studio composer toggle
   $('composerToggleBtn').addEventListener('click', () => {
     const open = $('composerCard').classList.toggle('open');
-    $('composerChevron').textContent = open ? '收起输入区 ▴' : '展开输入区 ▾';
+    $('composerChevron').textContent = open ? '收起 ▴' : '展开 ▾';
   });
 
   // Voice gallery actions
@@ -961,7 +989,7 @@ function bindEvents() {
       saveState(state);
       renderSegments();
       $('composerCard').classList.remove('open');
-      $('composerChevron').textContent = '展开输入区 ▾';
+      $('composerChevron').textContent = '展开 ▾';
       toast(`已导入 ${parsed.length} 条 SRT 字幕`);
     } else {
       rawTa.value = text;
@@ -988,7 +1016,7 @@ function bindEvents() {
     rawTa.value = '';
     $('rawCountHint').textContent = '0 字';
     $('composerCard').classList.remove('open');
-    $('composerChevron').textContent = '展开输入区 ▾';
+    $('composerChevron').textContent = '展开 ▾';
     saveState(state);
     renderSegments();
     toast(`已智能切分为 ${parts.length} 段`);
@@ -1002,7 +1030,7 @@ function bindEvents() {
     rawTa.value = '';
     $('rawCountHint').textContent = '0 字';
     $('composerCard').classList.remove('open');
-    $('composerChevron').textContent = '展开输入区 ▾';
+    $('composerChevron').textContent = '展开 ▾';
     saveState(state);
     renderSegments();
     toast(`已按换行切分为 ${parts.length} 段`);
