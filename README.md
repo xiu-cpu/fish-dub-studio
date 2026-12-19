@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="build/icon.png" width="84" height="84" alt="FishDub Studio Logo" />
+<img src="build/icon.png" width="84" height="84" alt="DudXvdoi Logo" />
 
-# FishDub Studio
+# DudXvdoi
 
 **免费开源的本地与网页一体化视频配音工作台（网页端即官网 · Electron 桌面端直出剪映/PR）**
 
@@ -20,11 +20,11 @@
 
 ## 界面预览
 
-### 官网概览（黑曜石声学控制台 · 硬件级 OLED 实时洛琪希示波器试听）
-![FishDub Studio Official Website](docs/preview-home.png)
+### 官网概览（默认浅色实验室科技风 · 硬件级 OLED 实时洛琪希示波器试听）
+![DudXvdoi Official Website](docs/preview-home.png)
 
-### 配音工作台（双栏 DAW 精密布局 · 零 `backdrop-filter` · 深色/浅色实验室双主题）
-![FishDub Studio Workspace](docs/preview-studio.png)
+### 配音工作台（双栏 DAW 精密布局 · 零 `backdrop-filter` · 浅色/深色双主题）
+![DudXvdoi Workspace](docs/preview-studio.png)
 
 ---
 

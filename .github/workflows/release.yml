@@ -32,7 +32,6 @@ jobs:
           node-version: 22
       - run: npm install
       - run: node node_modules/electron/install.js
-      - run: npm run gen:icon
       - run: ${{ matrix.cmd }}
       - uses: actions/upload-artifact@v4
         with:
@@ -58,7 +57,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          name: "FishDub Studio ${{ github.ref_name }}"
+          name: "DudXvdoi ${{ github.ref_name }}"
           generate_release_notes: true
           files: |
             dist-artifacts/*.exe

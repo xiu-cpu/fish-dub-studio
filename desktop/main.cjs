@@ -1,4 +1,4 @@
-// FishDub Studio — Electron Desktop Main Process
+// DudXvdoi — Electron Desktop Main Process
 
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const fs = require('node:fs');
@@ -35,7 +35,7 @@ function writeDesktopConfig(patch) {
 function getDefaultOutputDir() {
   const cfg = readDesktopConfig();
   if (cfg.outputDir && fs.existsSync(cfg.outputDir)) return cfg.outputDir;
-  const dir = path.join(app.getPath('documents'), 'FishDub Outputs');
+  const dir = path.join(app.getPath('documents'), 'DudXvdoi Outputs');
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -104,13 +104,13 @@ function createWindow() {
     height: 860,
     minWidth: 960,
     minHeight: 640,
-    backgroundColor: '#060911',
+    backgroundColor: '#EEF3F9',
     icon: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined,
-    title: 'FishDub Studio',
+    title: 'DudXvdoi',
     titleBarStyle: 'hidden',
     titleBarOverlay: {
-      color: '#070B14',
-      symbolColor: '#94A3B8',
+      color: '#F4F8FD',
+      symbolColor: '#334155',
       height: 58,
     },
     webPreferences: {

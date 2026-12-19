@@ -1,4 +1,4 @@
-// FishDub Studio v2.0 — Obsidian Acoustic Console Frontend Controller
+// DudXvdoi — Acoustic Console Frontend Controller
 
 import { buildZipBlob } from './zip.js';
 import {
@@ -49,7 +49,7 @@ const VIEW_TITLES = {
   downloads: '客户端下载',
 };
 
-let runtime = { mode: 'static-web', hasEnvKey: false, apiKeyMasked: '', outputDir: '', version: '1.2.0' };
+let runtime = { mode: 'static-web', hasEnvKey: false, apiKeyMasked: '', outputDir: '', version: '1.3.0' };
 let state = loadSavedState();
 let currentTheme = getSavedTheme();
 let currentView = 'home';
@@ -88,7 +88,7 @@ function formatScriptWithTags(text) {
 }
 
 function applyTheme(theme) {
-  currentTheme = theme === 'light' ? 'light' : 'dark';
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', currentTheme);
   setSavedTheme(currentTheme);
   const iconWrap = $('themeIconWrap');
@@ -161,7 +161,7 @@ function updateRuntimeBadges() {
     badge.textContent = 'LOCAL';
     $('openDirBtn').style.display = '';
   } else {
-    badge.textContent = 'v1.2 WEB';
+    badge.textContent = 'v1.3 WEB';
   }
 
   const browserKey = getBrowserApiKey();

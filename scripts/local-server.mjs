@@ -1,4 +1,4 @@
-// Local Web Server for FishDub Studio (serves web/ + optional local .env & disk output bridge)
+// Local Web Server for DudXvdoi (serves web/ + optional local .env & disk output bridge)
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -213,5 +213,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`FishDub Studio Web running at http://${HOST}:${PORT}`);
+  console.log(`DudXvdoi Web running at http://${HOST}:${PORT}`);
 });

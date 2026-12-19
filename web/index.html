@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FishDub Studio — AI 视频配音声学工作台（网页端 · 桌面端）</title>
-  <meta name="description" content="FishDub Studio (dubx.xioui.icu) — 基于 Fish Audio s3-pro-free 免费通道的开源 AI 视频配音工作台，默认内置洛琪希音色，支持智能切段、SRT 时间轴导入、高分屏波形重抽、纯前端无损 WAV 合并与剪映 ZIP 打包。" />
+  <title>DudXvdoi — AI 视频配音声学工作台（网页端 · 桌面端）</title>
+  <meta name="description" content="DudXvdoi (dubx.xioui.icu) — 基于 Fish Audio s3-pro-free 免费通道的开源 AI 视频配音工作台，默认内置洛琪希音色，支持智能切段、SRT 时间轴导入、高分屏波形重抽、纯前端无损 WAV 合并与剪映 ZIP 打包。" />
   <link rel="canonical" href="https://dubx.xioui.icu/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='26' width='5' height='12' rx='2.5' fill='%23fff'/%3E%3Crect x='23' y='18' width='5' height='28' rx='2.5' fill='%23fff'/%3E%3Crect x='32' y='13' width='5' height='38' rx='2.5' fill='%23fff'/%3E%3Crect x='41' y='21' width='5' height='22' rx='2.5' fill='%23fff'/%3E%3Crect x='50' y='27' width='4' height='10' rx='2' fill='%23fff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles/tokens.css?v=2.0.0" />
-  <link rel="stylesheet" href="./styles/app.css?v=2.0.0" />
+  <link rel="icon" type="image/png" href="./assets/logo.png?v=1.3.0" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=1.3.0" />
+  <link rel="stylesheet" href="./styles/app.css?v=1.3.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -17,18 +17,10 @@
       <div class="topbar-inner">
         <!-- Brand Identity -->
         <button class="brand-block no-drag" id="brandHomeBtn" type="button" title="返回概览首页">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="9" width="2.6" height="6" rx="1.3" fill="#fff"/>
-              <rect x="6.5" y="5" width="2.6" height="14" rx="1.3" fill="#fff"/>
-              <rect x="11" y="2.5" width="2.6" height="19" rx="1.3" fill="#fff"/>
-              <rect x="15.5" y="6.5" width="2.6" height="11" rx="1.3" fill="#fff"/>
-              <rect x="20" y="9.5" width="2.4" height="5" rx="1.2" fill="#fff"/>
-            </svg>
-          </span>
+          <img class="brand-logo-img" src="./assets/logo.png?v=1.3.0" alt="DudXvdoi" />
           <span class="brand-text-wrap">
-            <span class="brand-name">FishDub Studio</span>
-            <span class="brand-tag" id="runtimeBadge">v1.2 WEB</span>
+            <span class="brand-name">DudXvdoi</span>
+            <span class="brand-tag" id="runtimeBadge">v1.3 WEB</span>
           </span>
         </button>
 
@@ -48,7 +40,7 @@
           </button>
           <button class="cmd-nav-item" data-view="downloads" id="navDownloadsBtn" type="button">
             <span>桌面客户端</span>
-            <span class="cmd-nav-badge">v1.2</span>
+            <span class="cmd-nav-badge">v1.3</span>
           </button>
         </nav>
 
@@ -282,7 +274,7 @@
           </div>
           <div class="console-panel runtime-card">
             <div class="runtime-info">
-              <span class="chip ok">DESKTOP RUNTIME · Electron v1.2</span>
+              <span class="chip ok">DESKTOP RUNTIME · Electron v1.3</span>
               <h3>原生桌面客户端 · 合成即自动落盘</h3>
               <p>支持 Windows / macOS / Linux，自定义本地输出目录并一键定位系统资源管理器。</p>
             </div>
@@ -473,8 +465,8 @@
         <div class="console-panel">
           <div class="panel-header">
             <div class="panel-header-left">
-              <span class="panel-code">RELEASE v1.2.0</span>
-              <h2 class="panel-title">FishDub Studio 原生桌面客户端</h2>
+              <span class="panel-code">RELEASE v1.3.0</span>
+              <h2 class="panel-title">DudXvdoi 原生桌面客户端</h2>
             </div>
             <a class="btn btn-xs btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/latest" target="_blank" rel="noopener">全部 Release 历史 ↗</a>
           </div>
@@ -491,8 +483,8 @@
                 </div>
               </div>
               <div class="dl-actions">
-                <a class="btn btn-primary" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-win-x64-portable.exe" target="_blank" rel="noopener">下载绿色便携版 (.exe)</a>
-                <a class="btn" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-win-x64-setup.exe" target="_blank" rel="noopener">下载标准安装版 (.exe)</a>
+                <a class="btn btn-primary" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.3.0/DudXvdoi-1.3.0-win-x64-portable.exe" target="_blank" rel="noopener">下载绿色便携版 (.exe)</a>
+                <a class="btn" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.3.0/DudXvdoi-1.3.0-win-x64-setup.exe" target="_blank" rel="noopener">下载标准安装版 (.exe)</a>
               </div>
             </article>
 
@@ -507,7 +499,7 @@
                 </div>
               </div>
               <div class="dl-actions">
-                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-mac-arm64.dmg" target="_blank" rel="noopener">下载 macOS (.dmg)</a>
+                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.3.0/DudXvdoi-1.3.0-mac-arm64.dmg" target="_blank" rel="noopener">下载 macOS (.dmg)</a>
               </div>
             </article>
 
@@ -522,7 +514,7 @@
                 </div>
               </div>
               <div class="dl-actions">
-                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.2.0/FishDub-Studio-1.2.0-linux-x86_64.AppImage" target="_blank" rel="noopener">下载 Linux (.AppImage)</a>
+                <a class="btn btn-soft" href="https://github.com/xiu-cpu/fish-dub-studio/releases/download/v1.3.0/DudXvdoi-1.3.0-linux-x86_64.AppImage" target="_blank" rel="noopener">下载 Linux (.AppImage)</a>
               </div>
             </article>
           </div>
@@ -583,6 +575,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/app.js?v=2.0.0"></script>
+  <script type="module" src="./js/app.js?v=1.3.0"></script>
 </body>
 </html>

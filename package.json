@@ -1,7 +1,7 @@
 {
-  "name": "fishdub-studio",
-  "productName": "FishDub Studio",
-  "version": "1.2.0",
+  "name": "dudxvdoi",
+  "productName": "DudXvdoi",
+  "version": "1.3.0",
   "author": "xiu-cpu",
   "homepage": "https://dubx.xioui.icu",
   "repository": {
@@ -32,8 +32,8 @@
     "build:linux": "electron-builder --linux AppImage --publish never"
   },
   "build": {
-    "appId": "com.fishdub.studio",
-    "productName": "FishDub Studio",
+    "appId": "com.dudxvdoi.studio",
+    "productName": "DudXvdoi",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -56,10 +56,10 @@
       ]
     },
     "portable": {
-      "artifactName": "FishDub-Studio-${version}-win-x64-portable.exe"
+      "artifactName": "DudXvdoi-${version}-win-x64-portable.exe"
     },
     "nsis": {
-      "artifactName": "FishDub-Studio-${version}-win-x64-setup.exe",
+      "artifactName": "DudXvdoi-${version}-win-x64-setup.exe",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
@@ -67,7 +67,7 @@
       "category": "public.app-category.music",
       "icon": "build/icon.png",
       "identity": null,
-      "artifactName": "FishDub-Studio-${version}-mac-${arch}.${ext}",
+      "artifactName": "DudXvdoi-${version}-mac-${arch}.${ext}",
       "target": [
         "dmg"
       ]
@@ -75,7 +75,7 @@
     "linux": {
       "category": "AudioVideo",
       "icon": "build/icon.png",
-      "artifactName": "FishDub-Studio-${version}-linux-${arch}.${ext}",
+      "artifactName": "DudXvdoi-${version}-linux-${arch}.${ext}",
       "target": [
         "AppImage"
       ]

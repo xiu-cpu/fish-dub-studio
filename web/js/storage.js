@@ -2,7 +2,7 @@
 
 const LS_STATE_KEY = 'fishdub_studio_state_v3';
 const LS_API_KEY = 'fishdub_studio_apikey_v2';
-const LS_THEME_KEY = 'fishdub_studio_theme_v4';
+const LS_THEME_KEY = 'dudxvdoi_theme_v5';
 const IDB_NAME = 'fishdub_audio_db_v2';
 const IDB_STORE = 'clips';
 
@@ -134,9 +134,9 @@ export function maskApiKey(key) {
   return `${s.slice(0, 10)}...${s.slice(-5)}`;
 }
 
-// Theme (default: Dark Obsidian Tech Console; Light Lab Precision 1-click toggle)
+// Theme (default: Light Lab Precision; Dark Obsidian Tech Console 1-click toggle)
 export function getSavedTheme() {
-  return localStorage.getItem(LS_THEME_KEY) || 'dark';
+  return localStorage.getItem(LS_THEME_KEY) || 'light';
 }
 export function setSavedTheme(theme) {
   localStorage.setItem(LS_THEME_KEY, theme);
